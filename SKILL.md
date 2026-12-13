@@ -70,6 +70,16 @@ atom on each fragment, and keep individual scores. The maximum only
 locates candidate evidence; it is not a whole-suite probability. Never
 truncate.
 
+Judgment models with the same noul/choice/score question shape can be
+swapped without changing the method; re-run calibration after switching,
+because bands are calibrated per model:
+
+| Provider | Model | Access |
+| --- | --- | --- |
+| Gemini Decision 1 | `gemini-decision-1` | Developer API, `GEMINI_API_KEY` |
+| TypeSafe Jev | `jev-latest` | `api.typesafe.ai/v1/systemone`, Bearer key (`state` instead of `input`) |
+| Strands Decider | self-hosted | open source; point at your own endpoint speaking the same question shape |
+
 ## 3. Triage by band
 
 | Score | Reading | Action |

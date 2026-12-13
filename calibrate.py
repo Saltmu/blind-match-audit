@@ -43,19 +43,49 @@ def bundle(repo, commit, files):
     return "\n\n".join(parts) or "(no test file existed)"
 
 
-def decide(key, content, atoms):
+PROVIDERS = {
+    # Gemini Decision 1 (Google AI Studio / Developer API)
+    "decision1": dict(
+        url="https://generativelanguage.googleapis.com/v1beta/decisions",
+        model="gemini-decision-1",
+        input_key="input",
+        env="GEMINI_API_KEY",
+        auth=lambda key: {"x-goog-api-key": key},
+    ),
+    # TypeSafe Jev
+    "jev": dict(
+        url="https://api.typesafe.ai/v1/systemone",
+        model="jev-latest",
+        input_key="state",
+        env="TYPESAFE_API_KEY",
+        auth=lambda key: {"Authorization": f"Bearer {key}"},
+    ),
+    # Strands Decider (self-hosted, open source). Point --endpoint at a
+    # server speaking the same noul/choice/score question shape.
+    "strands": dict(
+        url=None,
+        model="strands-decider",
+        input_key="input",
+        env="STRANDS_API_KEY",
+        auth=lambda key: {"Authorization": f"Bearer {key}"} if key else {},
+    ),
+}
+
+
+def decide(provider, key, endpoint, content, atoms):
+    spec = PROVIDERS[provider]
     payload = {
-        "model": "gemini-decision-1",
-        "input": content,
+        "model": spec["model"],
+        spec["input_key"]: content,
         "questions": {
             atom["id"]: {"type": "noul", "instructions": PROMPT + atom["text"]}
             for atom in atoms
         },
     }
     req = urllib.request.Request(
-        "https://generativelanguage.googleapis.com/v1beta/decisions",
+        endpoint or spec["url"],
         json.dumps(payload).encode(),
-        {"Content-Type": "application/json", "x-goog-api-key": key},
+        {"Content-Type": "application/json", **spec["auth"](key)},
     )
     with urllib.request.urlopen(req, timeout=60) as response:
         return json.load(response)
@@ -73,20 +103,34 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--repo", required=True, help="git repository path")
     parser.add_argument("--cases", required=True, help="cases.json path")
+    parser.add_argument(
+        "--provider",
+        choices=sorted(PROVIDERS),
+        default="decision1",
+        help="judgment model provider (default: decision1)",
+    )
+    parser.add_argument(
+        "--endpoint", help="override endpoint URL (required for strands)"
+    )
     args = parser.parse_args()
-    key = os.getenv("GEMINI_API_KEY")
-    if not key:
-        sys.exit("GEMINI_API_KEY is not set")
+    spec = PROVIDERS[args.provider]
+    if args.provider == "strands" and not args.endpoint:
+        sys.exit("--endpoint is required for the strands provider")
+    key = os.getenv(spec["env"])
+    if not key and args.provider != "strands":
+        sys.exit(f"{spec['env']} is not set")
     data = json.loads(Path(args.cases).read_text(encoding="utf-8"))
     rows, tokens = [], 0
     for case in data["cases"]:
         for side in ("negative", "positive"):
             result = decide(
+                args.provider,
                 key,
+                args.endpoint,
                 bundle(args.repo, case[side + "_commit"], case[side + "_files"]),
                 case["atoms"],
             )
-            tokens += result["usage"]["total_input_tokens"]
+            tokens += result.get("usage", {}).get("total_input_tokens", 0)
             for atom in case["atoms"]:
                 score = result["answers"][atom["id"]]["noul"]
                 rows.append(

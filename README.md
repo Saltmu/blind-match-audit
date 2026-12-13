@@ -58,11 +58,20 @@ mismatches. Standard library only.
 
 ```bash
 GEMINI_API_KEY=... python3 calibrate.py --repo /path/to/repo --cases cases.json
+# or: --provider jev        (TYPESAFE_API_KEY)
+# or: --provider strands --endpoint http://localhost:8000/decide
 ```
 
 Inputs are fixed, so results do not move between runs. Re-run when
 cases are added or the decision model changes; there is no reason to
 run this on a schedule or in CI.
+
+## Judgment models
+
+The scoring step works with any judgment model speaking the
+noul/choice/score question shape: Gemini Decision 1 (default),
+TypeSafe Jev, or the open-source Strands Decider self-hosted.
+Bands are calibrated per model; re-run calibration after switching.
 
 ## Limits
 
