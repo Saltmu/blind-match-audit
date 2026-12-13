@@ -31,7 +31,7 @@ confidence from two independent angles.
    never states.
 
 The full procedure, judgment criteria, and limits are in
-[SKILL.md](SKILL.md), written so an AI agent can execute it as a skill.
+[SKILL.md](plugins/blind-match-audit/skills/blind-match-audit/SKILL.md), written so an AI agent can execute it as a skill.
 
 ## Measured calibration
 
@@ -73,25 +73,50 @@ noul/choice/score question shape: Gemini Decision 1 (default),
 TypeSafe Jev, or the open-source Strands Decider self-hosted.
 Bands are calibrated per model; re-run calibration after switching.
 
-## Using it as an agent skill
+## Install the skill
 
-`SKILL.md` follows the Agent Skills format (frontmatter `name` +
-`description`), so Claude Code and Codex can both read it — but a
-repository root is not auto-discovered. Install it into the agent's
-skills directory:
+Choose one method per agent. Both use the same [skill](plugins/blind-match-audit/skills/blind-match-audit/SKILL.md).
+Installation requires no API key. Scoring requires access to a judgment
+model. Only submit approved, secret-free test sources.
 
-```bash
-# Claude Code
-mkdir -p ~/.claude/skills/blind-match-audit
-cp SKILL.md ~/.claude/skills/blind-match-audit/
+### Claude Code
 
-# Codex
-mkdir -p ~/.agents/skills/blind-match-audit
-cp SKILL.md ~/.agents/skills/blind-match-audit/
+Run these commands in Claude Code, one at a time.
+
+```text
+/plugin marketplace add Saltmu/blind-match-audit
+/plugin install blind-match-audit@saltmu-audit
+/reload-plugins
 ```
 
-Project-local installs work the same way under `.claude/skills/` or
-`.agents/skills/` in the target repository.
+Check the Skills list in `/help` or the slash menu for the installed
+skill. Ask Claude to use Blind-Match Audit with your spec and test paths.
+
+### Codex
+
+Run this prompt in Codex, then restart Codex to load the skill.
+
+```text
+$skill-installer install https://github.com/Saltmu/blind-match-audit/tree/main/plugins/blind-match-audit/skills/blind-match-audit
+```
+
+Try `$blind-match-audit Compare docs/spec.md with tests/ and report gaps.`
+Replace the example paths with your own.
+
+### Manual installation
+
+From a checkout, copy the entire directory `plugins/blind-match-audit/skills/blind-match-audit`
+into one of the following locations. Preserve the final directory name
+so the installed file is `blind-match-audit/SKILL.md` under the chosen location.
+
+| Agent | Personal | Project |
+| --- | --- | --- |
+| Claude Code | `~/.claude/skills/` | `.claude/skills/` |
+| Codex | `~/.agents/skills/` | `.agents/skills/` |
+
+If you previously copied the root SKILL.md manually, update that copy
+or move it outside the discovery directory before switching methods.
+The optional calibration CLI stays in the repository.
 
 ## Limits
 
