@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "cases": [
+    {
+      "issue": 123,
+      "pr": 124,
+      "negative_commit": "0000000000000000000000000000000000000000",
+      "positive_commit": "1111111111111111111111111111111111111111",
+      "negative_files": ["tests/test_example.py"],
+      "positive_files": ["tests/test_example.py"],
+      "atoms": [
+        {
+          "id": "I123-1",
+          "text": "When the limit is exceeded, the operation is rejected.",
+          "source": "issue acceptance criteria, written before the fix",
+          "expected": {"negative": "low", "positive": "high"}
+        }
+      ]
+    }
+  ]
+}
