@@ -39,12 +39,12 @@ Labeled cases accumulated from past bug and feature issues (38 cases,
 141 atoms; pre-fix tests as the negative side, post-fix tests as the
 positive side, per-atom expected bands):
 
-| Metric | Value |
-| --- | --- |
-| AUC | 0.942 |
-| Negative-band agreement | 82% (115/141) |
-| Positive-band agreement | 87% (122/141) |
-| Median score, negative / positive | 0.14 / 0.95 |
+| Metric | Decision 1 | Jev |
+| --- | --- | --- |
+| AUC | 0.942 | 0.945 |
+| Negative-band agreement | 82% (115/141) | 78% (110/141) |
+| Positive-band agreement | 87% (122/141) | 89% (126/141) |
+| Median score, negative / positive | 0.14 / 0.95 | 0.22 / 0.95 |
 
 Single-condition atoms and verified atom-to-test mapping are what make
 the numbers hold; with compound atoms and unverified mapping, AUC was
@@ -72,6 +72,26 @@ The scoring step works with any judgment model speaking the
 noul/choice/score question shape: Gemini Decision 1 (default),
 TypeSafe Jev, or the open-source Strands Decider self-hosted.
 Bands are calibrated per model; re-run calibration after switching.
+
+## Using it as an agent skill
+
+`SKILL.md` follows the Agent Skills format (frontmatter `name` +
+`description`), so Claude Code and Codex can both read it — but a
+repository root is not auto-discovered. Install it into the agent's
+skills directory:
+
+```bash
+# Claude Code
+mkdir -p ~/.claude/skills/blind-match-audit
+cp SKILL.md ~/.claude/skills/blind-match-audit/
+
+# Codex
+mkdir -p ~/.agents/skills/blind-match-audit
+cp SKILL.md ~/.agents/skills/blind-match-audit/
+```
+
+Project-local installs work the same way under `.claude/skills/` or
+`.agents/skills/` in the target repository.
 
 ## Limits
 
