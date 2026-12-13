@@ -1,0 +1,13 @@
+{
+  "name": "saltmu-audit",
+  "owner": {
+    "name": "Saltmu"
+  },
+  "plugins": [
+    {
+      "name": "blind-match-audit",
+      "source": "./plugins/blind-match-audit",
+      "description": "Audit test assertions against requirements in both directions."
+    }
+  ]
+}
