@@ -1,0 +1,28 @@
+2403 A 72
+unknown 0 unmeasured 0
+asserted AUC 1.000 asserted 60 unasserted 12
+low precision 12/12 recall 12/12
+low+middle precision 12/14 recall 12/12
+high unasserted 0/58
+2403 unique 66
+unknown 0 unmeasured 0
+asserted AUC 1.000 asserted 54 unasserted 12
+low precision 12/12 recall 12/12
+low+middle precision 12/14 recall 12/12
+high unasserted 0/52
+2403 base vs edited 0.806
+2403 same subset 42
+unknown 0 unmeasured 0
+asserted AUC 1.000 asserted 30 unasserted 12
+low precision 12/12 recall 12/12
+low+middle precision 12/14 recall 12/12
+high unasserted 0/28
+2405 dedicated suites 12
+unknown 0 unmeasured 0
+asserted AUC 1.000 asserted 7 unasserted 5
+low precision 5/5 recall 5/5
+low+middle precision 5/7 recall 5/5
+high unasserted 0/5
+side/label disagreements 5 / 18
+negative asserted 3 / 9 unmeasured 9
+positive asserted 7 / 9 unmeasured 9

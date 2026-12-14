@@ -69,6 +69,8 @@ run this on a schedule or in CI.
 
 ### Human review and calibration
 
+See the [Orchestune calibration study (日本語)](reports/calibration/README.md) for evidence from three fixes and archived Decision 1 scores.
+
 The published AUC (Decision 1 0.942, Jev 0.945) measures post/pre
 separation. Keep version 1 rows as unknown for human metrics. For schema
 version 2 record review.negative and review.positive on each atom, each
