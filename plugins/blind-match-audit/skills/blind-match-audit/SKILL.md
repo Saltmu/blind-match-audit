@@ -266,3 +266,41 @@ environment errors are undecided. For each column give distinct identified
 IDs / valid IDs, undecided and unrun counts. Zero valid IDs gives N/A.
 Never infer execution success from static evidence. This procedure
 requires no automatic code changes or mutation runner.
+
+## Optional interaction review
+
+Freeze the spec, atom version and test/fixture scope. If using independent
+review, reconcile first. Keep a separate relation ledger. For each ID
+cite atom IDs, source lines, type (prerequisite, exclusion, precedence,
+order, shared state or invalidation), direction or winner, enabling
+conditions, observation time and expected result. Keep conjectures,
+missing support and conflicting rules pending for clarification.
+
+Select supported scenarios where changing one condition changes the
+observation. Record initial state, sequence, expectation, reason and
+unchecked alternatives. Avoid the full cross product. For exclusion,
+check specified conflict handling without assuming coexistence.
+
+### Synthetic relation ledger v1
+
+| ID | Basis | Rule |
+| --- | --- | --- |
+| A1 | S1 | An explicit repository and number select the query target. |
+| A2 | S2 | Return the selected issue's current claim flag. |
+| R1 | S1 + S2, A1 → A2 | Shared state and precedence. For equal numbers the explicit repository wins at query time. |
+
+| Scenario | Initial claims on issue 123 (A,B) | Steps | Result | Selection |
+| --- | --- | --- | --- | --- |
+| D1 | yes,no | select B, query | no | Detect reuse of A |
+| D2 | no,yes | select B, query | yes | Reverse the flags to rule out constant no |
+
+Equal flags hide mix-ups. Selection changes and queries of A remain
+outside this manual sample. For each scenario cite setup, operation
+and assertion lines from one execution path. For example, a synthetic
+claims.test:1 setting both D1 flags, :2 querying B and :3 checking no
+confirms D1 alone. Without :3 mark partial. An opposite assertion is
+a conflict. Untraceable helpers leave the result pending. Separate
+A1 and A2 tests alone leave a gap candidate after scoped search. If S1
+is missing or contradicted, clarify R1 before judging gaps. Preserve
+individual atom scores and export the versioned ledger, scenarios,
+evidence and unchecked scope for any model study.
