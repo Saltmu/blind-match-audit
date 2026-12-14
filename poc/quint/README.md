@@ -1,6 +1,6 @@
 # Same-number claim study
 
-Optional simulation of the [synthetic relation ledger v1](../../README.md#synthetic-relation-ledger-v1)
+Optional simulation of the [synthetic relation ledger v1](../../doc/interaction-review.md#synthetic-relation-ledger-v1)
 at e9fca16. Both repositories contain issue 123. The frozen manual cases
 are D1 (A claimed, B free, explicitly read B → false) and D2 (A free,
 B claimed, explicitly read B → true).

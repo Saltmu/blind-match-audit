@@ -2,7 +2,7 @@
 
 [English](orchestune-spec-mutation.en.md)
 
-[Blind-Match Audit #3](https://github.com/Saltmu/blind-match-audit/issues/3) の[監査手順](../README.md#optional-specification-mutations)を、Orchestuneの修正済みIssue 3件に適用した。**既存テスト112件は原版ですべて成功したが、6通りの仕様変更のうち2通りは既存テストを通過した。** どちらも観測点を一つ追加すると、原版と変異版を区別できた。
+[Blind-Match Audit #3](https://github.com/Saltmu/blind-match-audit/issues/3) の[監査手順](../doc/specification-mutations.ja.md)を、Orchestuneの修正済みIssue 3件に適用した。**既存テスト112件は原版ですべて成功したが、6通りの仕様変更のうち2通りは既存テストを通過した。** どちらも観測点を一つ追加すると、原版と変異版を区別できた。
 
 [nai-tagdeckでの追試](calibration/nai-tagdeck/README.md)では、既存テストで6変異中4件を識別した。残る2件は画像の状態を一つずつ変更する検査で識別できた。
 
