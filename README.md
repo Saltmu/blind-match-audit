@@ -34,7 +34,7 @@ flowchart LR
   Spec["Specification"] --> Atomize["1. Atomize (single conditions)"]
   Atomize --> Score["2. Score (judgment model)"]
   Tests["Test suite"] --> Score
-  Score --> High["≥ 0.9: Pass screening"]
+  Score --> High["≥ 0.9: Verify evidence last"]
   Score --> Mid["0.4 to < 0.9: 3. Hand-check"]
   Score --> Low["< 0.4: 3. Triage & 4. Blind regenerate"]
   Tests --> Rev["5. Reverse trace (B list)"]
@@ -48,8 +48,8 @@ flowchart LR
 2. **Score** — Ask Gemini Decision 1, per atom, whether a test asserts it: *"Does a test assert this behavior? Require setup and checked outcome."* Read the yes-probability in three bands:
    - `< 0.4`: likely unasserted (flag for review and blind regeneration)
    - `0.4` to `< 0.9`: ambiguous (locate setup and assertion by hand)
-   - `≥ 0.9`: likely asserted (pass screening, still reverse-trace)
-3. **Triage** — Hand-check flagged atoms. A low score does not automatically mean a missing test; mock-heavy suites, table-driven tests, or indirect setups can also score low.
+   - `≥ 0.9`: likely asserted (inspect last and reverse-trace)
+3. **Triage** — [Verify evidence](doc/evidence.md) for every atom. Use scores only to order review. Cite setup, action and assertion on one execution path. A low score does not automatically mean a missing test; mock-heavy suites, table-driven tests, or indirect setups can also score low.
 4. **Blind regeneration** — For flagged atoms, ask a fresh, isolated session that has never seen the code or existing tests to propose tests from the requirement alone. This breaks correlated misunderstanding and exposes ambiguous requirements when proposals diverge.
 5. **Reverse tracing** — List behaviors asserted by tests that have no matching atom (**the B list**): behavior tests enforce that the specification never states.
 
@@ -118,12 +118,12 @@ The audit outputs a report (no code or test edits by default) covering atom scor
 - Spec: docs/spec.md @ a1b2c3d (3 atoms)
 - Suite: tests/jobs.test.py
 
-### Atom scores & triage
+### Atom scores & triage (setup / action / assertion, quotes omitted here)
 | ID | Atom (observable behavior) | Score | Band | Reading after triage |
 | --- | --- | ---: | --- | --- |
-| A1 | Job locks on the 3rd consecutive failure | 0.96 | high | Asserted (tests/jobs.test.py:12-20) |
+| A1 | Job locks on the 3rd consecutive failure | 0.96 | high | Asserted (tests/jobs.test.py:12 / 15 / 20) |
 | A2 | Job stays unlocked after 2 consecutive failures | 0.14 | low | **Gap candidate** — no boundary check for 2 failures |
-| A3 | A success before lock resets the failure count | 0.58 | middle | Asserted indirectly via table fixture (tests/jobs.test.py:45-60) |
+| A3 | A success before lock resets the failure count | 0.58 | middle | Asserted indirectly via table fixture (tests/jobs.test.py:45 / 52 / 60) |
 
 ### Blind regeneration findings (flagged atoms)
 - A2: Isolated proposal tests `FF -> unlocked`; no matching assertion found in scope.

@@ -4,6 +4,18 @@
 
 **The viewer test changed both the pinned and downloaded flags at once.** It passed even when changing either flag alone reset the zoom. Gemini Decision 1 placed both conditions in the middle band. Reviewing only low scores would have missed both gaps.
 
+## Evidence review for #13
+
+We [checked the citations](../../../doc/evidence.md) for the [post-fix viewer test](https://github.com/Saltmu/nai-tagdeck/blob/46635fb6aae443bd67c500e2f463a59cea11fee4/tests/imageViewer.test.tsx#L384-L412) using [saved scores](evidence-214.json) without rescoring.
+
+| Atom | Score | Setup / action / assertion lines | Verdict |
+| --- | ---: | --- | --- |
+| N214-1 Apply seed | 0.977 | 217 / 218–220 / 221 | asserted |
+| N214-2 Toggle pinned alone | 0.895 | 385 and 406–407 / 410 / 411 | partial |
+| N214-3 Toggle downloaded alone | 0.592 | 385 and 406–407 / 410 / 411 | partial |
+
+Both flags default to false on lines 52–54 and change together on line 410. This agrees with the survival of 214a and 214b below. We revisited known examples, so this supplies no independent accuracy estimate.
+
 ## Calibration on 18 rows
 
 On December 15, 2026 (JST), we compared each merge with its first parent. We fixed the [conditions and evidence](cases.json) before scoring. Each of six requests included the selected test files and three English questions using the default prompt. We withheld labels and expected bands. The [saved answers](decision1.json) account for 30,574 input tokens. All labels were known and all scores valid. Before #228, only appHooks.test.tsx existed in the selected scope.

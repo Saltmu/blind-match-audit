@@ -1,0 +1,199 @@
+{
+  "commit": "46635fb6aae443bd67c500e2f463a59cea11fee4",
+  "atoms": [
+    {
+      "id": "N214-1",
+      "text": "Applying the displayed image seed invokes onUseSeed with 123 for an image with seed 123.",
+      "score": 0.9772778982808784,
+      "only_changes": null,
+      "cases": [
+        {
+          "case": "falls back to character prompt strings and applies the seed from the more menu",
+          "file": "tests/imageViewer.test.tsx",
+          "range": [
+            216,
+            237
+          ],
+          "setup": {
+            "case": "falls back to character prompt strings and applies the seed from the more menu",
+            "file": "tests/imageViewer.test.tsx",
+            "line": 217,
+            "quote": "    const onUseSeed = await renderViewer(image());",
+            "match": "yes",
+            "reason": "Render an image with its default seed."
+          },
+          "action": {
+            "case": "falls back to character prompt strings and applies the seed from the more menu",
+            "file": "tests/imageViewer.test.tsx",
+            "line": 218,
+            "quote": "    await openMoreMenu();\n    const seedButton = container.querySelector<HTMLButtonElement>('.viewer-seed-apply')!;\n    await act(async () => seedButton.click());",
+            "match": "yes",
+            "reason": "Open the menu and apply the displayed seed."
+          },
+          "assertion": {
+            "case": "falls back to character prompt strings and applies the seed from the more menu",
+            "file": "tests/imageViewer.test.tsx",
+            "line": 221,
+            "quote": "    expect(onUseSeed).toHaveBeenCalledWith(123);",
+            "match": "yes",
+            "reason": "The callback receives 123."
+          },
+          "support": [
+            {
+              "case": "falls back to character prompt strings and applies the seed from the more menu",
+              "file": "tests/imageViewer.test.tsx",
+              "line": 46,
+              "quote": "    seed: 123,",
+              "match": "yes",
+              "reason": "The image helper supplies seed 123."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "N214-2",
+      "text": "At 125% zoom, changing only pinned from false to true on the same undownloaded image preserves 125%.",
+      "score": 0.8949772153430849,
+      "only_changes": [
+        "pinned"
+      ],
+      "cases": [
+        {
+          "case": "supports zooming down to 50%, zooming in, and resetting to 100%",
+          "file": "tests/imageViewer.test.tsx",
+          "range": [
+            384,
+            412
+          ],
+          "setup": {
+            "case": "supports zooming down to 50%, zooming in, and resetting to 100%",
+            "file": "tests/imageViewer.test.tsx",
+            "line": 406,
+            "quote": "    await act(async () => zoomIn.click());\n    expect(zoomReset.textContent).toBe('125%');",
+            "match": "yes",
+            "reason": "Zoom reaches 125% before the update."
+          },
+          "action": {
+            "case": "supports zooming down to 50%, zooming in, and resetting to 100%",
+            "file": "tests/imageViewer.test.tsx",
+            "line": 410,
+            "quote": "    await renderViewer(image({ pinned: true, downloaded: true }));",
+            "match": "no",
+            "reason": "Both flags change, not just pinned.",
+            "changed": [
+              "pinned",
+              "downloaded"
+            ]
+          },
+          "assertion": {
+            "case": "supports zooming down to 50%, zooming in, and resetting to 100%",
+            "file": "tests/imageViewer.test.tsx",
+            "line": 411,
+            "quote": "    expect(zoomReset.textContent).toBe('125%');",
+            "match": "yes",
+            "reason": "Zoom is still 125% after the update."
+          },
+          "support": [
+            {
+              "case": "supports zooming down to 50%, zooming in, and resetting to 100%",
+              "file": "tests/imageViewer.test.tsx",
+              "line": 385,
+              "quote": "    await renderViewer(image());",
+              "match": "yes",
+              "reason": "Initial render uses the defaults."
+            },
+            {
+              "case": "supports zooming down to 50%, zooming in, and resetting to 100%",
+              "file": "tests/imageViewer.test.tsx",
+              "line": 43,
+              "quote": "    id: 'img-1',",
+              "match": "yes",
+              "reason": "The image ID is stable."
+            },
+            {
+              "case": "supports zooming down to 50%, zooming in, and resetting to 100%",
+              "file": "tests/imageViewer.test.tsx",
+              "line": 52,
+              "quote": "    downloaded: false,\n    pinned: false,\n    ...extra,",
+              "match": "yes",
+              "reason": "Both flags default to false before overrides."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "N214-3",
+      "text": "At 125% zoom, changing only downloaded from false to true on the same unpinned image preserves 125%.",
+      "score": 0.591630086374296,
+      "only_changes": [
+        "downloaded"
+      ],
+      "cases": [
+        {
+          "case": "supports zooming down to 50%, zooming in, and resetting to 100%",
+          "file": "tests/imageViewer.test.tsx",
+          "range": [
+            384,
+            412
+          ],
+          "setup": {
+            "case": "supports zooming down to 50%, zooming in, and resetting to 100%",
+            "file": "tests/imageViewer.test.tsx",
+            "line": 406,
+            "quote": "    await act(async () => zoomIn.click());\n    expect(zoomReset.textContent).toBe('125%');",
+            "match": "yes",
+            "reason": "Zoom reaches 125% before the update."
+          },
+          "action": {
+            "case": "supports zooming down to 50%, zooming in, and resetting to 100%",
+            "file": "tests/imageViewer.test.tsx",
+            "line": 410,
+            "quote": "    await renderViewer(image({ pinned: true, downloaded: true }));",
+            "match": "no",
+            "reason": "Both flags change, not just downloaded.",
+            "changed": [
+              "pinned",
+              "downloaded"
+            ]
+          },
+          "assertion": {
+            "case": "supports zooming down to 50%, zooming in, and resetting to 100%",
+            "file": "tests/imageViewer.test.tsx",
+            "line": 411,
+            "quote": "    expect(zoomReset.textContent).toBe('125%');",
+            "match": "yes",
+            "reason": "Zoom is still 125% after the update."
+          },
+          "support": [
+            {
+              "case": "supports zooming down to 50%, zooming in, and resetting to 100%",
+              "file": "tests/imageViewer.test.tsx",
+              "line": 385,
+              "quote": "    await renderViewer(image());",
+              "match": "yes",
+              "reason": "Initial render uses the defaults."
+            },
+            {
+              "case": "supports zooming down to 50%, zooming in, and resetting to 100%",
+              "file": "tests/imageViewer.test.tsx",
+              "line": 43,
+              "quote": "    id: 'img-1',",
+              "match": "yes",
+              "reason": "The image ID is stable."
+            },
+            {
+              "case": "supports zooming down to 50%, zooming in, and resetting to 100%",
+              "file": "tests/imageViewer.test.tsx",
+              "line": 52,
+              "quote": "    downloaded: false,\n    pinned: false,\n    ...extra,",
+              "match": "yes",
+              "reason": "Both flags default to false before overrides."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

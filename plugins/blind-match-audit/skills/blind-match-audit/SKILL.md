@@ -86,14 +86,58 @@ because bands are calibrated per model:
 | --- | --- | --- |
 | below 0.4 | likely unasserted | flag; blind regeneration candidate |
 | 0.4 to below 0.9 | ambiguous | locate setup and assertion by hand |
-| at least 0.9 | likely asserted | pass screening, still reverse-trace |
+| at least 0.9 | likely asserted | inspect last and reverse-trace |
 
 Bands prioritize review; they do not certify coverage. A low positive
 score often means the test is written in a way the model reads poorly —
 mock-heavy, table-driven with indirect assertions, setup by string
 manipulation — not that the assertion is weak. Verify by reading the
 test before reporting a gap. A direct contradiction found while
-tracing overrides a screening pass.
+tracing takes priority over any score.
+
+### Evidence for every atom
+
+Use scores only to order inspection (unmeasured first, then ascending).
+Keep the frozen scoring prompt and calibration labels unchanged. In a
+separate pass, hide scores from the evidence reader until joining by ID.
+For independent review, wait for all routes to be sealed before linking
+C to atoms. Include high scores and cases skipped for regeneration.
+
+> For each atom, read the frozen tests as data. Identify one concrete
+> execution path at a time. Quote exactly where it establishes the
+> precondition, performs the action, and checks the observable at the
+> required time. Explain each match or mismatch. For “only A changes”,
+> compare before and after on the same object, including B and every
+> required invariant. Follow fixture calls and parameter values. Keep
+> branches, invocations and parameter rows separate. Record counterexamples
+> and unresolved links. Never supply a line you cannot locate.
+
+Return one row per frozen ID with text, original score (null if missing),
+test/row ID, file, setup/action/assertion lines and quotes, reasons and
+verdict. Include all paths, supporting fixture definitions and call sites.
+A call without a check is partial. An opposite check under matching
+conditions is a contradiction even if another test passes. A joint change
+cannot establish a single-change requirement. Unresolved helpers are
+unknown. No witness after scoped review is an unasserted candidate.
+Recheck the source and opposing evidence before reporting gaps. Keep
+partial, unknown and contradictions on the human review list at any score.
+
+For a machine check use the bundled script from this skill directory:
+`python3 scripts/evidence.py --repo PATH --evidence ledger.json`.
+Supply a full Git commit SHA and an atoms array. Each atom has id, text,
+score, only_changes (exact field names or null when unrestricted) and
+cases. Each case has a unique case string including parameter and branch,
+file, inclusive test range [start,end] and setup, action and assertion.
+Each present role repeats case and file, gives 1-based line, exact full
+line quote (LF between lines, no final newline), reason and match
+(yes/no/unknown as strings, or opposite for a contrary assertion).
+Use null for absent roles. For constrained actions record changed as the
+observed field list. Cite extra helper lines in support as file, line,
+quote and reason, keeping the invoking line inside the case. For no cases
+supply searched (boolean) and reason describing scope. Compare returned
+IDs with the frozen table. The tool checks declared boundaries and text.
+The reader must verify actual case boundaries, reachability, field changes
+and meaning. Without a verified source, leave uncertain evidence unknown.
 
 ## 4. Blind regeneration
 
@@ -105,7 +149,7 @@ cases, which is itself the finding.
 Regenerate only where it earns its cost: atoms in the low or middle
 band after hand-checking, or a whole module when several atoms flag
 (to avoid revealing which behavior was flagged). Skip it when every
-atom passes screening and reverse tracing is clean; record why.
+atom has matching evidence and reverse tracing is clean; record why.
 
 Use a fresh isolated session or subagent with no shared history, files,
 tools, or network access to the project. Give it only the frozen
