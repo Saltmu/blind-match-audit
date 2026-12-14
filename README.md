@@ -284,3 +284,5 @@ A1 and A2 tests alone leave a gap candidate after scoped search. If S1
 is missing or contradicted, clarify R1 before judging gaps. Preserve
 individual atom scores and export the versioned ledger, scenarios,
 evidence and unchecked scope for any model study.
+
+See the [optional Quint study](poc/quint/README.md) for a replay of D1.
