@@ -1,0 +1,220 @@
+{
+  "schema_version": 2,
+  "cases": [
+    {
+      "issue": 1032,
+      "pr": 1036,
+      "negative_commit": "886337eec6cd3b3b777b1922284adc77ac14069d",
+      "positive_commit": "5e5bb81a095362480d86e40d23b3994ee333e104",
+      "negative_files": [
+        "tests/test_plan_writer.py"
+      ],
+      "positive_files": [
+        "tests/test_plan_writer.py"
+      ],
+      "atoms": [
+        {
+          "id": "O1032-1",
+          "text": "Writing issue 101 to an indented task-a preserves the following notes: done field.",
+          "source": "https://github.com/Saltmu/orchestune/issues/1032 (retrospective)",
+          "expected": {
+            "negative": "high",
+            "positive": "high"
+          },
+          "review": {
+            "negative": {
+              "label": "asserted",
+              "evidence": "test_plan_writer.py:874-890"
+            },
+            "positive": {
+              "label": "asserted",
+              "evidence": "test_plan_writer.py:874-890"
+            }
+          }
+        },
+        {
+          "id": "O1032-2",
+          "text": "A zero-indent list under subtasks accepts issue numbers for both items.",
+          "source": "https://github.com/Saltmu/orchestune/issues/1032 (retrospective)",
+          "expected": {
+            "negative": "low",
+            "positive": "high"
+          },
+          "review": {
+            "negative": {
+              "label": "unasserted",
+              "evidence": "test_plan_writer.py:874-890 uses an indented sequence. No compact write case."
+            },
+            "positive": {
+              "label": "asserted",
+              "evidence": "test_plan_writer.py:925-947"
+            }
+          }
+        },
+        {
+          "id": "O1032-3",
+          "text": "Requesting an ID found only in a subsequent top-level notes list raises ValueError.",
+          "source": "https://github.com/Saltmu/orchestune/issues/1032 (retrospective)",
+          "expected": {
+            "negative": "low",
+            "positive": "high"
+          },
+          "review": {
+            "negative": {
+              "label": "unasserted",
+              "evidence": "test_plan_writer.py:874-890 has scalar notes only. No outside ID."
+            },
+            "positive": {
+              "label": "unasserted",
+              "evidence": "test_plan_writer.py:874-890,925-947 use a scalar after subtasks. No outside ID."
+            }
+          }
+        }
+      ]
+    },
+    {
+      "issue": 1272,
+      "pr": 1289,
+      "negative_commit": "27cd2a071b5b253089b21c4e7a33ed74efea7380",
+      "positive_commit": "7924affe49e6b93c8355660c2af568b9969dce50",
+      "negative_files": [
+        "tests/test_review_acquisition.py",
+        "tests/test_review_progress_tracker.py"
+      ],
+      "positive_files": [
+        "tests/test_review_acquisition.py",
+        "tests/test_review_progress_tracker.py"
+      ],
+      "atoms": [
+        {
+          "id": "O1272-1",
+          "text": "A Codex is working… comment inside the round indicates in_progress.",
+          "source": "https://github.com/Saltmu/orchestune/issues/1272 (retrospective)",
+          "expected": {
+            "negative": "high",
+            "positive": "high"
+          },
+          "review": {
+            "negative": {
+              "label": "asserted",
+              "evidence": "test_review_acquisition.py:450-453"
+            },
+            "positive": {
+              "label": "asserted",
+              "evidence": "test_review_acquisition.py:450-453"
+            }
+          }
+        },
+        {
+          "id": "O1272-2",
+          "text": "A Running Code Review tracker keeps acquisition in progress despite partial review and inline items.",
+          "source": "https://github.com/Saltmu/orchestune/issues/1272 (retrospective)",
+          "expected": {
+            "negative": "low",
+            "positive": "high"
+          },
+          "review": {
+            "negative": {
+              "label": "unasserted",
+              "evidence": "test_review_acquisition.py:450-453 only covers prose. Tracker module absent."
+            },
+            "positive": {
+              "label": "asserted",
+              "evidence": "test_review_acquisition.py:482-500"
+            }
+          }
+        },
+        {
+          "id": "O1272-3",
+          "text": "A Code Review status spelled rUnNiNg is recognized as in progress.",
+          "source": "https://github.com/Saltmu/orchestune/issues/1272 (retrospective)",
+          "expected": {
+            "negative": "low",
+            "positive": "high"
+          },
+          "review": {
+            "negative": {
+              "label": "unasserted",
+              "evidence": "test_review_acquisition.py has no such table. Tracker module absent."
+            },
+            "positive": {
+              "label": "unasserted",
+              "evidence": "test_review_progress_tracker.py:20-35 and test_review_acquisition.py:482-500 use standard spelling only."
+            }
+          }
+        }
+      ]
+    },
+    {
+      "issue": 2434,
+      "pr": 2439,
+      "negative_commit": "7c8c6294c07463f1d8cfc7fd327baf60d2b49c1c",
+      "positive_commit": "3c0acbdb69d0feed0d902bc9b1faabd6e391fdd8",
+      "negative_files": [
+        "tests/review/test_semantic_gate_skip_ci.py"
+      ],
+      "positive_files": [
+        "tests/review/test_semantic_gate_skip_ci.py"
+      ],
+      "atoms": [
+        {
+          "id": "O2434-1",
+          "text": "CI failure on an unverified SKIPPED_BY_HUMAN attempt escalates as ci_failed.",
+          "source": "https://github.com/Saltmu/orchestune/issues/2434 (retrospective)",
+          "expected": {
+            "negative": "high",
+            "positive": "high"
+          },
+          "review": {
+            "negative": {
+              "label": "asserted",
+              "evidence": "test_semantic_gate_skip_ci.py:73-88"
+            },
+            "positive": {
+              "label": "asserted",
+              "evidence": "test_semantic_gate_skip_ci.py:87-102"
+            }
+          }
+        },
+        {
+          "id": "O2434-2",
+          "text": "An unverified skip with pending CI escalates at exactly 600 seconds in the phase.",
+          "source": "https://github.com/Saltmu/orchestune/issues/2434 (retrospective)",
+          "expected": {
+            "negative": "low",
+            "positive": "high"
+          },
+          "review": {
+            "negative": {
+              "label": "unasserted",
+              "evidence": "test_semantic_gate_skip_ci.py:73-81 checks pending without deadline."
+            },
+            "positive": {
+              "label": "asserted",
+              "evidence": "test_semantic_gate_skip_ci.py:147-156"
+            }
+          }
+        },
+        {
+          "id": "O2434-3",
+          "text": "An unverified skip with pending CI escalates as attempt_timeout at exactly 3600 seconds even if the phase is only 60 seconds old.",
+          "source": "https://github.com/Saltmu/orchestune/issues/2434 (retrospective)",
+          "expected": {
+            "negative": "low",
+            "positive": "high"
+          },
+          "review": {
+            "negative": {
+              "label": "unasserted",
+              "evidence": "test_semantic_gate_skip_ci.py:73-81 lacks attempt deadline setup."
+            },
+            "positive": {
+              "label": "asserted",
+              "evidence": "test_semantic_gate_skip_ci.py:172-184"
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

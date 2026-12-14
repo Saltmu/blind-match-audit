@@ -1,0 +1,121 @@
+{
+  "model": "gemini-decision-1",
+  "date_utc": "2026-12-14",
+  "cases_sha256": "5d0f27b37e85884d87a7509ff6147e4996457eb42ecb6871987d2621639af380",
+  "calls": [
+    {
+      "issue": 177,
+      "side": "negative",
+      "input_sha256": "2eb1710840818628544a2a15f1764daab0036fc53cf3ca98239f19a27e4f90bb",
+      "answers": {
+        "N177-1": {
+          "noul": 0.9675559694890745
+        },
+        "N177-2": {
+          "noul": 0.013753649215786765
+        },
+        "N177-3": {
+          "noul": 0.016039849512157575
+        }
+      },
+      "usage": {
+        "total_input_tokens": 7222
+      }
+    },
+    {
+      "issue": 177,
+      "side": "positive",
+      "input_sha256": "a003691619ea446e5b88e8c6ac03cbc4f4e7d2bfd3f059819a02fe3b0ca1fe83",
+      "answers": {
+        "N177-1": {
+          "noul": 0.9604178180249975
+        },
+        "N177-2": {
+          "noul": 0.9491619882072431
+        },
+        "N177-3": {
+          "noul": 0.9134954345612266
+        }
+      },
+      "usage": {
+        "total_input_tokens": 8012
+      }
+    },
+    {
+      "issue": 214,
+      "side": "negative",
+      "input_sha256": "85ae92a8112cf4a52482ccf66862a7e6fb0fde3931b260acee72469e4d9a60e4",
+      "answers": {
+        "N214-1": {
+          "noul": 0.9761548698916853
+        },
+        "N214-2": {
+          "noul": 0.022403963570157802
+        },
+        "N214-3": {
+          "noul": 0.0252810195365131
+        }
+      },
+      "usage": {
+        "total_input_tokens": 3889
+      }
+    },
+    {
+      "issue": 214,
+      "side": "positive",
+      "input_sha256": "efbeefd1f042e5484303592fd15a1907c4b287b5c13cdc095dc694c7aa7a6646",
+      "answers": {
+        "N214-1": {
+          "noul": 0.9772778982808784
+        },
+        "N214-2": {
+          "noul": 0.8949772153430849
+        },
+        "N214-3": {
+          "noul": 0.591630086374296
+        }
+      },
+      "usage": {
+        "total_input_tokens": 5611
+      }
+    },
+    {
+      "issue": 228,
+      "side": "negative",
+      "input_sha256": "84fcfa8e4d5d85659642699a291a45e84efefa9bea4f1c72aa2838871e98ac9d",
+      "answers": {
+        "N228-1": {
+          "noul": 0.9451151133385421
+        },
+        "N228-2": {
+          "noul": 0.48964130462366356
+        },
+        "N228-3": {
+          "noul": 0.39773849539821277
+        }
+      },
+      "usage": {
+        "total_input_tokens": 2100
+      }
+    },
+    {
+      "issue": 228,
+      "side": "positive",
+      "input_sha256": "50ef26055c7be393fd98a51332507117aa2e7ec0a180d04b54ecd2860be1f90b",
+      "answers": {
+        "N228-1": {
+          "noul": 0.9562820731125818
+        },
+        "N228-2": {
+          "noul": 0.9791903755535857
+        },
+        "N228-3": {
+          "noul": 0.953319731631253
+        }
+      },
+      "usage": {
+        "total_input_tokens": 3740
+      }
+    }
+  ]
+}

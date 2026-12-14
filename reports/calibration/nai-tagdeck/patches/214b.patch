@@ -1,0 +1,12 @@
+--- a/src/components/ImageViewer.tsx
++++ b/src/components/ImageViewer.tsx
+@@ -74,6 +74,9 @@
+   const [detailOpen, setDetailOpen] = useState(false);
+   const [uiHidden, setUiHidden] = useState(false);
+   const [isPanning, setIsPanning] = useState(false);
++  useEffect(() => {
++    if (image.downloaded && !image.pinned) zoomHandleRef.current?.reset();
++  }, [image.downloaded, image.pinned]);
+   const [zoomView, setZoomView] = useState<ViewerStageView>(INITIAL_VIEW);
+
+   useEffect(() => {

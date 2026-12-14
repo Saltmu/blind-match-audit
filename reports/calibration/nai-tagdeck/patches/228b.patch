@@ -1,0 +1,28 @@
+--- a/src/hooks/useGenerationControls.ts
++++ b/src/hooks/useGenerationControls.ts
+@@ -49,8 +49,8 @@
+       ? 'ベースに ON のタグがありません'
+       : null;
+
+-  const startGenerate = useCallback(() => {
+-    if (generating || preparingInpaintRef.current || shortcutsDisabled) return;
++  const startGenerate = useCallback((bypass = false) => {
++    if (generating || preparingInpaintRef.current || (shortcutsDisabled && !bypass)) return;
+     if (!token) {
+       show('トークンが未設定です。設定タブで入力してください', 3500);
+       onOpenSettings();
+@@ -135,11 +135,12 @@
+   // Ctrl+Enter（Mac は ⌘+Enter）でどこからでも生成する
+   useEffect(() => {
+     const onKeyDown = (e: KeyboardEvent) => {
+-      if (shortcutsDisabled) return;
++      const bypass = e.metaKey && !!document.querySelector('.tutorial-overlay-root');
++      if (shortcutsDisabled && !bypass) return;
+       if (document.querySelector('dialog[open]')) return;
+       if (e.key === 'Enter' && (e.ctrlKey || e.metaKey) && !e.isComposing) {
+         e.preventDefault();
+-        startGenerate();
++        startGenerate(bypass);
+       }
+     };
+     window.addEventListener('keydown', onKeyDown);

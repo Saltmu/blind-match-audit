@@ -1,0 +1,121 @@
+{
+  "model": "gemini-decision-1",
+  "date_utc": "2026-12-14",
+  "cases_sha256": "c663158652cb39775f7e941b633c8a72b3c41639f900f866ea540391488b7ae3",
+  "calls": [
+    {
+      "issue": 1032,
+      "side": "negative",
+      "input_sha256": "1033d86cecf5ae16cb6e998daf003fdf8bb1a25a2a706f74ab83bdf5b194d3e2",
+      "answers": {
+        "O1032-1": {
+          "noul": 0.9576484435311896
+        },
+        "O1032-2": {
+          "noul": 0.10981465693275105
+        },
+        "O1032-3": {
+          "noul": 0.12064662362442183
+        }
+      },
+      "usage": {
+        "total_input_tokens": 12148
+      }
+    },
+    {
+      "issue": 1032,
+      "side": "positive",
+      "input_sha256": "c1bfd4c4566253d19c072f2da313e182d3cfa38c86f38388ac47a925bd0d1fbc",
+      "answers": {
+        "O1032-1": {
+          "noul": 0.9417685434546492
+        },
+        "O1032-2": {
+          "noul": 0.9424016137163643
+        },
+        "O1032-3": {
+          "noul": 0.09150183776161991
+        }
+      },
+      "usage": {
+        "total_input_tokens": 12390
+      }
+    },
+    {
+      "issue": 1272,
+      "side": "negative",
+      "input_sha256": "cea93cdcdce1ae37f7640e5b6a2a3f67238f2975a06a249b21e0e6cbbf019927",
+      "answers": {
+        "O1272-1": {
+          "noul": 0.9716412286088729
+        },
+        "O1272-2": {
+          "noul": 0.2161657354205898
+        },
+        "O1272-3": {
+          "noul": 0.03182142479592865
+        }
+      },
+      "usage": {
+        "total_input_tokens": 6103
+      }
+    },
+    {
+      "issue": 1272,
+      "side": "positive",
+      "input_sha256": "78d9ca19a54245c31726708c04131d8f8d03cb41ad462315a2c501f5ca27c57e",
+      "answers": {
+        "O1272-1": {
+          "noul": 0.7792897067603514
+        },
+        "O1272-2": {
+          "noul": 0.9468794735089742
+        },
+        "O1272-3": {
+          "noul": 0.10105445957815332
+        }
+      },
+      "usage": {
+        "total_input_tokens": 10161
+      }
+    },
+    {
+      "issue": 2434,
+      "side": "negative",
+      "input_sha256": "fc80da699f52b158b43bf0eef55bb8cf0dadfb2513d1ad923d84e1be2b35496f",
+      "answers": {
+        "O2434-1": {
+          "noul": 0.9499712000085464
+        },
+        "O2434-2": {
+          "noul": 0.019114161482605738
+        },
+        "O2434-3": {
+          "noul": 0.01644843294819761
+        }
+      },
+      "usage": {
+        "total_input_tokens": 1705
+      }
+    },
+    {
+      "issue": 2434,
+      "side": "positive",
+      "input_sha256": "7d186e30a742219393ba6bd31641dff8e25fbd2337022653fbe9334b171ef098",
+      "answers": {
+        "O2434-1": {
+          "noul": 0.9802142202107011
+        },
+        "O2434-2": {
+          "noul": 0.6897534110780497
+        },
+        "O2434-3": {
+          "noul": 0.9670675813878248
+        }
+      },
+      "usage": {
+        "total_input_tokens": 4017
+      }
+    }
+  ]
+}

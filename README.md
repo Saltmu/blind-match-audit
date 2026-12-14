@@ -69,6 +69,8 @@ run this on a schedule or in CI.
 
 ### Human review and calibration
 
+See the [calibration comparison](reports/calibration/README.en.md) ([日本語](reports/calibration/README.md)) for Decision 1 scores on three changes each in Orchestune and nai-tagdeck.
+
 The published AUC (Decision 1 0.942, Jev 0.945) measures post/pre
 separation. Keep version 1 rows as unknown for human metrics. For schema
 version 2 record review.negative and review.positive on each atom, each
@@ -205,6 +207,8 @@ tests before reporting a candidate. Pass the frozen table and ledger to
 later reviews without rewriting the originals.
 
 ## Optional specification mutations
+
+[Orchestune case study](reports/orchestune-spec-mutation.en.md) ([日本語](reports/orchestune-spec-mutation.md)) covers six mutations across three issues and includes reproducible tests. The [nai-tagdeck study](reports/calibration/nai-tagdeck/README.en.md) ([日本語](reports/calibration/nai-tagdeck/README.md)) pairs six mutations with calibration scores and Vitest checks.
 
 After independent reconciliation, record the frozen revision, atom ID
 and selection reason (include high scores when a boundary matters).

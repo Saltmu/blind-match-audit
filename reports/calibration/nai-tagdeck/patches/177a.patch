@@ -1,0 +1,11 @@
+--- a/src/lib/novelai.ts
++++ b/src/lib/novelai.ts
+@@ -412,7 +412,7 @@
+ function extractErrorField(data: Record<string, unknown>): string | null {
+   for (const key of ['message', 'error', 'detail'] as const) {
+     const value = data[key];
+-    if (typeof value === 'string' && value.trim()) return sanitizeErrorMessage(value);
++    if (typeof value === 'string' && value.trim()) return key === 'message' ? value.slice(0, MAX_ERROR_DETAIL_LENGTH) : sanitizeErrorMessage(value);
+     if (Array.isArray(value)) {
+       const messages = extractArrayMessages(value);
+       if (messages.length > 0) return sanitizeErrorMessage(messages.join(', '));
