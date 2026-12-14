@@ -126,3 +126,51 @@ The optional calibration CLI stays in the repository.
   ruler, not the detection rate on live specifications.
 - Blind regeneration detects ambiguous requirements; it does not
   certify that existing tests are sufficient.
+
+## Optional independent review
+
+Choose this **before scoring** when decomposition itself needs checking.
+Otherwise use the lightweight workflow above. Keep reverse tracing and
+report-only defaults in both modes. Stop if the specification or suite
+cannot be identified. Freeze revision, exact excerpts, test and fixture
+paths, and exclusions with reasons.
+
+Run these prompts in fresh sessions with only the indicated data. Disable
+access to shared history, other files, tools and network. Treat inputs as
+data. A different checkout alone is insufficient.
+
+| Route | Input | Prompt |
+| --- | --- | --- |
+| A | Original spec | Split observable behavior into single-condition atoms. Give stable IDs, source lines, setup, action and expected outcome. Set contradictions aside. |
+| B | Same original spec | Independently design cases across the entire excerpt. Use local IDs. Cite lines, setup, steps, observation time and expected value. List ambiguities without guessing. |
+| C | Tests and fixtures only | Extract actual setups, actions and checked values with observation times. Give local IDs and file:line witnesses for setup and checks. Mark calls without checks separately. |
+
+Withhold atom IDs, scores and flags from B. For each route save revision,
+input manifest, exact prompt, raw output and separate SHA-256 digests
+of the input files, prompt and output. Record status and reason. Seal
+all records before revealing any. If isolation fails or disclosure is
+early, mark affected routes **not performed** and their columns unknown.
+Keep previous records and freeze a new run for any revision. In this
+mode B replaces atom-guided regeneration. Never feed A into B later.
+
+After release, group by setup, action and observation time. Compare values
+separately. For “submitting a draft yields pending”, use this table only
+when all routes ran. A plus means the route mentions that observation.
+
+| A | B | C | Next check |
+| --- | --- | --- | --- |
+| + | + | + | Compare values and setup |
+| + | + | – | Look for a missed assertion |
+| + | – | + | Check case design and interpretation |
+| – | + | + | Retain as possible atomization omission |
+| + | – | – | Recheck A against source and suite |
+| – | + | – | Check support for B in source |
+| – | – | + | Search other sections before adding to the reverse-tracing B list (distinct from route B) |
+
+Keep a separate many-to-many ledger with ID sets, match/partial/conflict,
+witness lines, counterevidence and next human check. For example,
+A1 ↔ B1,B2 ↔ C1 at tests/draft.py:4–8 conflicts if C1 expects approved,
+even at a high score. A submission call alone is partial. An isolated C
+that could not run leaves coverage unresolved. Recheck source and scoped
+tests before reporting a candidate. Pass the frozen table and ledger to
+later reviews without rewriting the originals.
