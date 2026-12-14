@@ -206,6 +206,8 @@ later reviews without rewriting the originals.
 
 ## Optional specification mutations
 
+[Orchestune case study (日本語)](reports/orchestune-spec-mutation.md) covers six mutations across three issues and includes reproducible tests.
+
 After independent reconciliation, record the frozen revision, atom ID
 and selection reason (include high scores when a boundary matters).
 Have a designer read only the source specification. Before test access,
