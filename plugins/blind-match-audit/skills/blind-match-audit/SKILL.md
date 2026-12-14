@@ -223,3 +223,46 @@ even at a high score. A submission call alone is partial. An isolated C
 that could not run leaves coverage unresolved. Recheck source and scoped
 tests before reporting a candidate. Pass the frozen table and ledger to
 later reviews without rewriting the originals.
+
+## Optional specification mutations
+
+After independent reconciliation, record the frozen revision, atom ID
+and selection reason (include high scores when a boundary matters).
+Have a designer read only the source specification. Before test access,
+freeze one edit per ID (shift a boundary, remove or invert a condition,
+or reorder steps), original quote and lines, replacement, initial state,
+distinguishing sequence, observation time and both expected values.
+Then link IDs to atoms. Admit a mutant when a permitted input separates
+the outcomes. Document exclusions for demonstrated equivalence, ambiguity
+or scope. Keep unresolved validity separate when no witness was found.
+
+For each valid ID, trace setup, actions and checks by file and line.
+Any sequence with a documented difference at the checked instant counts
+if the assertion accepts the original and rejects the variant. A call
+alone gives no credit. Record no distinction after a complete search,
+or undecided for unresolved helpers. Suggest the missing observation.
+
+### Worked review, synthetic jobs v1
+
+L1 / J1 “A job locks on the third consecutive failure and stays locked.”
+L2 / J2 “A success resets the count before lock.” Start each row unlocked
+at zero. Observe only after the last event (F failure, S success).
+Choose J1 for its boundary and J2 for reset semantics.
+
+| Synthetic witness | Sequence | Original | M1 J1 second instead of third | M2 J2 retain count on success |
+| --- | --- | --- | --- | --- |
+| jobs.test:1–2 | FFF | locked | locked | locked |
+| jobs.test:3–4 | FF | open | locked | open |
+| jobs.test:5–6 | FSFF | open | locked | locked |
+
+With only the first check, static distinctions are 0/2. Add the second
+for 1/2 (M1), then the third for 2/2 (M1, M2). Count M1 once. Execution
+here is unrun for both, with zero observed kills.
+
+Keep execution in a separate column. Require a passing original and a
+failure of the relevant assertion on the variant under identical conditions.
+Both pass means survived. Original failures, unrelated failures and
+environment errors are undecided. For each column give distinct identified
+IDs / valid IDs, undecided and unrun counts. Zero valid IDs gives N/A.
+Never infer execution success from static evidence. This procedure
+requires no automatic code changes or mutation runner.
