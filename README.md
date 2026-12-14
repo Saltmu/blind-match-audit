@@ -1,5 +1,7 @@
 # Blind-Match Audit （盲検照合監査）
 
+[日本語版](README.ja.md)
+
 Check, from the requirement side, whether tests assert what the
 specification says.
 
