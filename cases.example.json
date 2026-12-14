@@ -1,5 +1,5 @@
 {
-  "schema_version": 1,
+  "schema_version": 2,
   "cases": [
     {
       "issue": 123,
@@ -13,6 +13,10 @@
           "id": "I123-1",
           "text": "When the limit is exceeded, the operation is rejected.",
           "source": "issue acceptance criteria, written before the fix",
+          "review": {
+            "negative": {"label": "unasserted", "evidence": "tests/test_example.py:4-9 only checks the limit itself"},
+            "positive": {"label": "asserted", "evidence": "tests/test_example.py:10-14 exceeds limit and checks rejection"}
+          },
           "expected": {"negative": "low", "positive": "high"}
         }
       ]

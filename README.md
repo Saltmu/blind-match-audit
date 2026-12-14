@@ -66,6 +66,35 @@ Inputs are fixed, so results do not move between runs. Re-run when
 cases are added or the decision model changes; there is no reason to
 run this on a schedule or in CI.
 
+
+### Human review and calibration
+
+The published AUC (Decision 1 0.942, Jev 0.945) measures post/pre
+separation. Keep version 1 rows as unknown for human metrics. For schema
+version 2 record review.negative and review.positive on each atom, each
+with label and nonempty evidence. At each revision cite setup and check
+lines for asserted (including already-tested pre-fix controls), search
+scope and missing check for unasserted, or reason for unknown. Preserve
+unmapped cases with their review status. Use expected only for band
+agreement and mismatches.
+
+Split tuning and evaluation by issue before tuning. On held-out issues
+sample high rows uniformly without replacement. Save the eligible row IDs,
+sample size and seed. Hide scores during review. Selected cases cannot
+establish a live miss rate.
+
+Count each issue/atom/side once. Unknown counts overlap unmeasured counts.
+Missing or invalid answers and failed Git reads are unmeasured. Record
+absent paths on valid commits and score the empty placeholder if all are
+absent. Use all valid scores for post/pre AUC and side summaries.
+Pool measured, known labels for asserted AUC (fraction of asserted vs
+unasserted pairs ranked correctly, ties worth half). For gap detection,
+count unasserted hits divided by flagged and by all unasserted respectively
+for precision and recall at <0.4 and <0.9. Report unasserted/known at
+≥0.9. Empty denominators yield N/A.
+
+Run offline regression tests with `python3 -m unittest -v`.
+
 ## Judgment models
 
 The scoring step works with any judgment model speaking the
