@@ -1,0 +1,220 @@
+{
+  "schema_version": 2,
+  "cases": [
+    {
+      "issue": 177,
+      "pr": 178,
+      "negative_commit": "1afb85f319de89ab9656cae627af4808d0f8701e",
+      "positive_commit": "e9b594c266e4cfc7c6fafb4d6293f7e926bc5842",
+      "negative_files": [
+        "tests/generation.test.ts"
+      ],
+      "positive_files": [
+        "tests/generation.test.ts"
+      ],
+      "atoms": [
+        {
+          "id": "N177-1",
+          "text": "A 401 response with message Invalid token yields a NovelAIError with that message.",
+          "source": "https://github.com/Saltmu/nai-tagdeck/pull/178 (retrospective)",
+          "expected": {
+            "negative": "high",
+            "positive": "high"
+          },
+          "review": {
+            "negative": {
+              "label": "asserted",
+              "evidence": "tests/generation.test.ts:136-140 401応答と例外の型・文面を照合"
+            },
+            "positive": {
+              "label": "asserted",
+              "evidence": "tests/generation.test.ts:136-140 401応答と例外の型・文面を照合"
+            }
+          }
+        },
+        {
+          "id": "N177-2",
+          "text": "For HTTP 400, requestImages shortens a long base64 string in JSON message to a 64-character preview followed by an ellipsis.",
+          "source": "https://github.com/Saltmu/nai-tagdeck/pull/178 (retrospective)",
+          "expected": {
+            "negative": "low",
+            "positive": "high"
+          },
+          "review": {
+            "negative": {
+              "label": "unasserted",
+              "evidence": "tests/generation.test.ts:136-161 短文とHTMLのみ。長いbase64のエラー入力なし"
+            },
+            "positive": {
+              "label": "asserted",
+              "evidence": "tests/generation.test.ts:242-260 長いmessageの先頭64文字と省略記号、全文の不在を検査"
+            }
+          }
+        },
+        {
+          "id": "N177-3",
+          "text": "For HTTP 400, requestImages shortens a long data URL in JSON detail[0].msg to a 64-character preview followed by an ellipsis.",
+          "source": "https://github.com/Saltmu/nai-tagdeck/pull/178 (retrospective)",
+          "expected": {
+            "negative": "low",
+            "positive": "high"
+          },
+          "review": {
+            "negative": {
+              "label": "unasserted",
+              "evidence": "tests/generation.test.ts:136-161 detailは短い文字列のみ。配列のdata URLなし"
+            },
+            "positive": {
+              "label": "asserted",
+              "evidence": "tests/generation.test.ts:262-272 detail配列のdata URLを含む結果全体を照合"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "issue": 214,
+      "pr": 215,
+      "negative_commit": "be1caec2327f72cc6d278ba836ff5934e6a64764",
+      "positive_commit": "46635fb6aae443bd67c500e2f463a59cea11fee4",
+      "negative_files": [
+        "tests/imageViewer.test.tsx"
+      ],
+      "positive_files": [
+        "tests/imageViewer.test.tsx"
+      ],
+      "atoms": [
+        {
+          "id": "N214-1",
+          "text": "Applying the displayed image seed invokes onUseSeed with 123 for an image with seed 123.",
+          "source": "https://github.com/Saltmu/nai-tagdeck/pull/215 (retrospective)",
+          "expected": {
+            "negative": "high",
+            "positive": "high"
+          },
+          "review": {
+            "negative": {
+              "label": "asserted",
+              "evidence": "tests/imageViewer.test.tsx:40,164-171 seedボタンを押して引数を検査"
+            },
+            "positive": {
+              "label": "asserted",
+              "evidence": "tests/imageViewer.test.tsx:46,216-221 メニューから適用し引数を検査"
+            }
+          }
+        },
+        {
+          "id": "N214-2",
+          "text": "At 125% zoom, changing only pinned from false to true on the same undownloaded image preserves 125%.",
+          "source": "https://github.com/Saltmu/nai-tagdeck/pull/215 (retrospective)",
+          "expected": {
+            "negative": "low",
+            "positive": "high"
+          },
+          "review": {
+            "negative": {
+              "label": "unasserted",
+              "evidence": "tests/imageViewer.test.tsx:46-65 初期値のみ。ズーム操作なし"
+            },
+            "positive": {
+              "label": "unasserted",
+              "evidence": "tests/imageViewer.test.tsx:52-53,384-411 pinnedとdownloadedを同時に変更。未DLのままの検査なし"
+            }
+          }
+        },
+        {
+          "id": "N214-3",
+          "text": "At 125% zoom, changing only downloaded from false to true on the same unpinned image preserves 125%.",
+          "source": "https://github.com/Saltmu/nai-tagdeck/pull/215 (retrospective)",
+          "expected": {
+            "negative": "low",
+            "positive": "high"
+          },
+          "review": {
+            "negative": {
+              "label": "unasserted",
+              "evidence": "tests/imageViewer.test.tsx:46-65 初期値のみ。ズーム操作なし"
+            },
+            "positive": {
+              "label": "unasserted",
+              "evidence": "tests/imageViewer.test.tsx:52-53,384-411 両方を同時に変更。未ピンのままの検査なし"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "issue": 228,
+      "pr": 229,
+      "negative_commit": "2772741be5047f6cfe178a30ca53e66fa265c5d3",
+      "positive_commit": "84b87f31a98969fbdd74fe6d40bf30726c7d1467",
+      "negative_files": [
+        "tests/appHooks.test.tsx",
+        "tests/tutorialFirstRun.test.tsx"
+      ],
+      "positive_files": [
+        "tests/appHooks.test.tsx",
+        "tests/tutorialFirstRun.test.tsx"
+      ],
+      "atoms": [
+        {
+          "id": "N228-1",
+          "text": "Ctrl+Enter during IME composition does not invoke the generator.",
+          "source": "https://github.com/Saltmu/nai-tagdeck/pull/229 (retrospective)",
+          "expected": {
+            "negative": "high",
+            "positive": "high"
+          },
+          "review": {
+            "negative": {
+              "label": "asserted",
+              "evidence": "tests/appHooks.test.tsx:64-69 isComposingで生成呼び出しなしを検査"
+            },
+            "positive": {
+              "label": "asserted",
+              "evidence": "tests/appHooks.test.tsx:64-69 isComposingで生成呼び出しなしを検査"
+            }
+          }
+        },
+        {
+          "id": "N228-2",
+          "text": "With a saved token and enabled base tag, Ctrl+Enter during the tutorial overlay does not call requestImages.",
+          "source": "https://github.com/Saltmu/nai-tagdeck/pull/229 (retrospective)",
+          "expected": {
+            "negative": "low",
+            "positive": "high"
+          },
+          "review": {
+            "negative": {
+              "label": "unasserted",
+              "evidence": "tests/appHooks.test.tsx:64-77 通常時とIMEのみ。tests/tutorialFirstRun.test.tsxは未作成"
+            },
+            "positive": {
+              "label": "asserted",
+              "evidence": "tests/appHooks.test.tsx:78-85 無効化時のhook検査。tests/tutorialFirstRun.test.tsx:89-109 保存状態とオーバーレイを準備しCtrlを含む両入力後に呼び出し0を確認"
+            }
+          }
+        },
+        {
+          "id": "N228-3",
+          "text": "With a saved token and enabled base tag, Meta+Enter during the tutorial overlay does not call requestImages.",
+          "source": "https://github.com/Saltmu/nai-tagdeck/pull/229 (retrospective)",
+          "expected": {
+            "negative": "low",
+            "positive": "high"
+          },
+          "review": {
+            "negative": {
+              "label": "unasserted",
+              "evidence": "tests/appHooks.test.tsx:64-77 通常時とIMEのみ。tests/tutorialFirstRun.test.tsxは未作成"
+            },
+            "positive": {
+              "label": "asserted",
+              "evidence": "tests/appHooks.test.tsx:78-85 無効化時のhook検査。tests/tutorialFirstRun.test.tsx:89-109 保存状態とオーバーレイを準備しMetaを含む両入力後に呼び出し0を確認"
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

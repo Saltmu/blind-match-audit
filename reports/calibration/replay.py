@@ -87,15 +87,19 @@ def main(repo):
             real.append(row(2405, f"{module}{j}", score, flag == "1"))
     metric_table("2405 dedicated suites", real)
 
-    cases = json.loads((HERE / "cases.json").read_text())
+    replay_cases(repo, HERE)
+
+
+def replay_cases(repo, directory):
+    cases = json.loads((directory / "cases.json").read_text())
     for case in cases["cases"]:
         parent = subprocess.check_output(
             ["git", "-C", repo, "rev-parse", case["positive_commit"] + "^1"], text=True
         ).strip()
         if parent != case["negative_commit"]:
             raise ValueError("pre-fix commit mismatch")
-    saved = json.loads((HERE / "decision1.json").read_text())
-    if hashlib.sha256((HERE / "cases.json").read_bytes()).hexdigest() != saved["cases_sha256"]:
+    saved = json.loads((directory / "decision1.json").read_text())
+    if hashlib.sha256((directory / "cases.json").read_bytes()).hexdigest() != saved["cases_sha256"]:
         raise ValueError("cases changed")
     calls = saved["calls"]
     expected = [(case["issue"], side) for case in cases["cases"] for side in c.SIDES]
@@ -134,4 +138,7 @@ def main(repo):
 
 
 if __name__ == "__main__":
-    main(sys.argv[1])
+    if sys.argv[1:2] == ["--nai-tagdeck"]:
+        replay_cases(sys.argv[2], HERE / "nai-tagdeck")
+    else:
+        main(sys.argv[1])

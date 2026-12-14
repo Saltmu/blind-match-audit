@@ -1,0 +1,11 @@
+--- a/src/lib/novelai.ts
++++ b/src/lib/novelai.ts
+@@ -415,7 +415,7 @@
+     if (typeof value === 'string' && value.trim()) return sanitizeErrorMessage(value);
+     if (Array.isArray(value)) {
+       const messages = extractArrayMessages(value);
+-      if (messages.length > 0) return sanitizeErrorMessage(messages.join(', '));
++      if (messages.length > 0) return key === 'detail' ? messages.join(', ').slice(0, MAX_ERROR_DETAIL_LENGTH) : sanitizeErrorMessage(messages.join(', '));
+     }
+   }
+   const nestedError = data.error;

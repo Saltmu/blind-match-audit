@@ -2,6 +2,8 @@
 
 [Blind-Match Audit #3](https://github.com/Saltmu/blind-match-audit/issues/3) の[監査手順](../README.md#optional-specification-mutations)を、Orchestuneの修正済みIssue 3件に適用した。**既存テスト112件は原版ですべて成功したが、6通りの仕様変更のうち2通りは既存テストを通過した。** どちらも観測点を一つ追加すると、原版と変異版を区別できた。
 
+[nai-tagdeckでの追試](calibration/nai-tagdeck/README.md)では、既存テストで6変異中4件を識別した。残る2件は画像の状態を一つずつ変更する検査で識別できた。
+
 ## 実験の範囲
 
 - 対象は [Orchestune cb050ef](https://github.com/Saltmu/orchestune/tree/cb050ef84c3852a3d9f210536ebeff39de004a62)。期限の境界、状態の読み取り、リストの範囲という異なる条件を持つ3件を選び、各1ファイルを調べた。

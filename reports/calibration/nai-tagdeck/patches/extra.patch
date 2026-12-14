@@ -1,0 +1,22 @@
+--- a/tests/imageViewer.test.tsx
++++ b/tests/imageViewer.test.tsx
+@@ -381,6 +381,19 @@
+     expect(onClose).toHaveBeenCalledTimes(1);
+   });
+
++  it.each([
++    { pinned: true, downloaded: false },
++    { pinned: false, downloaded: true },
++  ])('retains zoom for a single flag change %o', async (flags) => {
++    await renderViewer(image());
++    const button = container.querySelector<HTMLButtonElement>('button[aria-label="拡大"]')!;
++    const zoom = () => container.querySelector('.viewer-zoom-reset-btn')?.textContent;
++    await act(async () => button.click());
++    expect(zoom()).toBe('125%');
++    await renderViewer(image(flags));
++    expect(zoom()).toBe('125%');
++  });
++
+   it('supports zooming down to 50%, zooming in, and resetting to 100%', async () => {
+     await renderViewer(image());
+     const zoomOut = container.querySelector<HTMLButtonElement>('button[aria-label="縮小"]')!;
