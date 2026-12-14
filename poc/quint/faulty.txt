@@ -1,0 +1,41 @@
+An example execution:
+
+[State 0]
+{
+  flags: Map("A" -> false, "B" -> false),
+  observation:
+    { returned: false, snapshot: Map("A" -> false, "B" -> false), target: "-" },
+  selected: "-"
+}
+
+[State 1]
+{
+  flags: Map("A" -> true, "B" -> false),
+  observation:
+    { returned: false, snapshot: Map("A" -> false, "B" -> false), target: "-" },
+  selected: "-"
+}
+
+[State 2]
+{
+  flags: Map("A" -> true, "B" -> false),
+  observation:
+    { returned: false, snapshot: Map("A" -> false, "B" -> false), target: "-" },
+  selected: "B"
+}
+
+[State 3]
+{
+  flags: Map("A" -> true, "B" -> false),
+  observation:
+    { returned: true, snapshot: Map("A" -> true, "B" -> false), target: "B" },
+  selected: "B"
+}
+
+[violation] Found an issue (36ms at 28 traces/second).
+  ❌ r1
+Use --verbosity=3 to show executions.
+Observations:
+reachedD1 was observed in 1 trace(s) out of 1 explored (100.00%)
+Use --seed=0x2a --backend=typescript to reproduce.
+error: Invariant violated
