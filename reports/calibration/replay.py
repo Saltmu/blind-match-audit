@@ -1,4 +1,4 @@
-"""Replay Orchestune's published Decision 1 responses without network access."""
+"""Replay saved Decision 1 responses without network access."""
 
 import hashlib
 import io
@@ -94,9 +94,27 @@ def main(repo):
         ).strip()
         if parent != case["negative_commit"]:
             raise ValueError("pre-fix commit mismatch")
-    rows, _ = c.collect(cases, repo, lambda content, atoms: {"answers": {}})
-    if len(rows) != 18 or any(r["status"] != "missing" for r in rows):
-        raise ValueError("unexpected case count or Git failure")
+    saved = json.loads((HERE / "decision1.json").read_text())
+    if hashlib.sha256((HERE / "cases.json").read_bytes()).hexdigest() != saved["cases_sha256"]:
+        raise ValueError("cases changed")
+    calls = saved["calls"]
+    expected = [(case["issue"], side) for case in cases["cases"] for side in c.SIDES]
+    if [(call["issue"], call["side"]) for call in calls] != expected:
+        raise ValueError("unexpected issue or side")
+    responses = iter(calls)
+
+    def replay(content, atoms):
+        call = next(responses)
+        if hashlib.sha256(content.encode()).hexdigest() != call["input_sha256"]:
+            raise ValueError("test input changed")
+        if set(call["answers"]) != {atom["id"] for atom in atoms}:
+            raise ValueError("unexpected atom IDs")
+        return call
+
+    rows, tokens = c.collect(cases, repo, replay)
+    if len(rows) != 18 or any(r["status"] != "ok" for r in rows):
+        raise ValueError("unexpected case count, invalid response or Git failure")
+    print(saved["model"], saved["date_utc"], "UTC")
     print(
         "side/label disagreements",
         sum((r["side"] == "positive") != (r["label"] == "asserted") for r in rows),
@@ -111,9 +129,8 @@ def main(repo):
             sum(r["label"] == "asserted" for r in group),
             "/",
             len(group),
-            "unmeasured",
-            len(group),
         )
+    c.report(rows, tokens)
 
 
 if __name__ == "__main__":

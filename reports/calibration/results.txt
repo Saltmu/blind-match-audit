@@ -23,6 +23,40 @@ asserted AUC 1.000 asserted 7 unasserted 5
 low precision 5/5 recall 5/5
 low+middle precision 5/7 recall 5/5
 high unasserted 0/5
+gemini-decision-1 2026-12-14 UTC
 side/label disagreements 5 / 18
-negative asserted 3 / 9 unmeasured 9
-positive asserted 7 / 9 unmeasured 9
+negative asserted 3 / 9
+positive asserted 7 / 9
+|1032|negative|O1032-1|0.958|high|
+|1032|negative|O1032-2|0.110|low|
+|1032|negative|O1032-3|0.121|low|
+|1032|positive|O1032-1|0.942|high|
+|1032|positive|O1032-2|0.942|high|
+|1032|positive|O1032-3|0.092|low|
+|1272|negative|O1272-1|0.972|high|
+|1272|negative|O1272-2|0.216|low|
+|1272|negative|O1272-3|0.032|low|
+|1272|positive|O1272-1|0.779|middle|
+|1272|positive|O1272-2|0.947|high|
+|1272|positive|O1272-3|0.101|low|
+|2434|negative|O2434-1|0.950|high|
+|2434|negative|O2434-2|0.019|low|
+|2434|negative|O2434-3|0.016|low|
+|2434|positive|O2434-1|0.980|high|
+|2434|positive|O2434-2|0.690|middle|
+|2434|positive|O2434-3|0.967|high|
+unknown 0 unmeasured 0
+missing 0
+invalid 0
+git_error 0
+negative agreement 9/9 median 0.121
+positive agreement 5/9 median 0.942
+post/pre AUC 0.654 input tokens 46524
+mismatch {'issue': 1032, 'side': 'positive', 'id': 'O1032-3', 'score': 0.09150183776161991, 'status': 'ok', 'label': 'unasserted', 'expected': 'high'}
+mismatch {'issue': 1272, 'side': 'positive', 'id': 'O1272-1', 'score': 0.7792897067603514, 'status': 'ok', 'label': 'asserted', 'expected': 'high'}
+mismatch {'issue': 1272, 'side': 'positive', 'id': 'O1272-3', 'score': 0.10105445957815332, 'status': 'ok', 'label': 'unasserted', 'expected': 'high'}
+mismatch {'issue': 2434, 'side': 'positive', 'id': 'O2434-2', 'score': 0.6897534110780497, 'status': 'ok', 'label': 'asserted', 'expected': 'high'}
+asserted AUC 1.000 asserted 10 unasserted 8
+low precision 8/8 recall 8/8
+low+middle precision 8/10 recall 8/8
+high unasserted 0/8
