@@ -1,0 +1,87 @@
+{
+  "commit": "be1caec2327f72cc6d278ba836ff5934e6a64764",
+  "atoms": [
+    {
+      "cases": [
+        {
+          "case": "falls back to character prompt strings and applies the seed without a copy icon",
+          "file": "tests/imageViewer.test.tsx",
+          "range": [
+            164,
+            179
+          ],
+          "setup": {
+            "case": "falls back to character prompt strings and applies the seed without a copy icon",
+            "file": "tests/imageViewer.test.tsx",
+            "line": 165,
+            "quote": "    const onUseSeed = await renderViewer(image());",
+            "reason": "Render default image.",
+            "match": "yes"
+          },
+          "action": {
+            "case": "falls back to character prompt strings and applies the seed without a copy icon",
+            "file": "tests/imageViewer.test.tsx",
+            "line": 169,
+            "quote": "    const seedButton = container.querySelector<HTMLButtonElement>('.viewer-seed-apply')!;\n    await act(async () => seedButton.click());",
+            "reason": "Apply seed.",
+            "match": "yes"
+          },
+          "assertion": {
+            "case": "falls back to character prompt strings and applies the seed without a copy icon",
+            "file": "tests/imageViewer.test.tsx",
+            "line": 171,
+            "quote": "    expect(onUseSeed).toHaveBeenCalledWith(123);",
+            "reason": "Callback receives 123.",
+            "match": "yes"
+          },
+          "support": [
+            {
+              "file": "tests/imageViewer.test.tsx",
+              "line": 40,
+              "quote": "    seed: 123,",
+              "reason": "Default seed."
+            },
+            {
+              "file": "tests/imageViewer.test.tsx",
+              "line": 63,
+              "quote": "        onUseSeed={onUseSeed}",
+              "reason": "Viewer uses this callback."
+            },
+            {
+              "file": "tests/imageViewer.test.tsx",
+              "line": 69,
+              "quote": "  return onUseSeed;",
+              "reason": "Helper returns that callback."
+            }
+          ]
+        }
+      ],
+      "id": "N214-1",
+      "text": "Applying the displayed image seed invokes onUseSeed with 123 for an image with seed 123.",
+      "only_changes": null,
+      "score": 0.9761548698916853
+    },
+    {
+      "cases": [],
+      "searched": true,
+      "reason": "imageViewer.test.tsx:46–48 supplies flag defaults but no zoom operation or check at 125% for a pinned change.",
+      "id": "N214-2",
+      "text": "At 125% zoom, changing only pinned from false to true on the same undownloaded image preserves 125%.",
+      "only_changes": [
+        "pinned"
+      ],
+      "score": 0.022403963570157802
+    },
+    {
+      "cases": [],
+      "searched": true,
+      "reason": "imageViewer.test.tsx:46–48 supplies flag defaults but no zoom operation or check at 125% for a downloaded change.",
+      "id": "N214-3",
+      "text": "At 125% zoom, changing only downloaded from false to true on the same unpinned image preserves 125%.",
+      "only_changes": [
+        "downloaded"
+      ],
+      "score": 0.0252810195365131
+    }
+  ]
+}

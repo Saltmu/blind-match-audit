@@ -16,6 +16,8 @@ We [checked the citations](../../../doc/evidence.md) for the [post-fix viewer te
 
 Both flags default to false on lines 52–54 and change together on line 410. This agrees with the survival of 214a and 214b below. We revisited known examples, so this supplies no independent accuracy estimate.
 
+[Evidence and citations for all 36 rows](../EVIDENCE.md)
+
 ## Calibration on 18 rows
 
 On December 15, 2026 (JST), we compared each merge with its first parent. We fixed the [conditions and evidence](cases.json) before scoring. Each of six requests included the selected test files and three English questions using the default prompt. We withheld labels and expected bands. The [saved answers](decision1.json) account for 30,574 input tokens. All labels were known and all scores valid. Before #228, only appHooks.test.tsx existed in the selected scope.

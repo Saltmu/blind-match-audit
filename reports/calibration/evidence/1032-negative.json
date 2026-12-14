@@ -1,0 +1,139 @@
+{
+  "commit": "886337eec6cd3b3b777b1922284adc77ac14069d",
+  "atoms": [
+    {
+      "cases": [
+        {
+          "case": "def test_subtasks_list_ends_at_a_following_top_level_key",
+          "file": "tests/test_plan_writer.py",
+          "range": [
+            874,
+            890
+          ],
+          "setup": {
+            "case": "def test_subtasks_list_ends_at_a_following_top_level_key",
+            "file": "tests/test_plan_writer.py",
+            "line": 879,
+            "quote": "            \"subtasks:\\n\"\n            \"  - id: task-a\\n\"\n            '    description: \"d\"\\n'\n            \"notes: done\\n\"",
+            "reason": "Indented task-a followed by scalar notes.",
+            "match": "yes"
+          },
+          "action": {
+            "case": "def test_subtasks_list_ends_at_a_following_top_level_key",
+            "file": "tests/test_plan_writer.py",
+            "line": 886,
+            "quote": "        write_issue_numbers(path, {\"task-a\": 101})",
+            "reason": "Write 101 for task-a.",
+            "match": "yes"
+          },
+          "assertion": {
+            "case": "def test_subtasks_list_ends_at_a_following_top_level_key",
+            "file": "tests/test_plan_writer.py",
+            "line": 889,
+            "quote": "        assert lines[id_index + 1].strip() == \"issue_number: 101\"\n        assert \"notes: done\" in lines",
+            "reason": "Check insertion and preservation of notes.",
+            "match": "yes"
+          }
+        }
+      ],
+      "id": "O1032-1",
+      "text": "Writing issue 101 to an indented task-a preserves the following notes: done field.",
+      "only_changes": null,
+      "score": 0.9576484435311896
+    },
+    {
+      "cases": [
+        {
+          "case": "def test_subtasks_list_ends_at_a_following_top_level_key",
+          "file": "tests/test_plan_writer.py",
+          "range": [
+            874,
+            890
+          ],
+          "setup": {
+            "case": "def test_subtasks_list_ends_at_a_following_top_level_key",
+            "file": "tests/test_plan_writer.py",
+            "line": 879,
+            "quote": "            \"subtasks:\\n\"\n            \"  - id: task-a\\n\"\n            '    description: \"d\"\\n'\n            \"notes: done\\n\"",
+            "reason": "The item is indented.",
+            "match": "no"
+          },
+          "action": {
+            "case": "def test_subtasks_list_ends_at_a_following_top_level_key",
+            "file": "tests/test_plan_writer.py",
+            "line": 886,
+            "quote": "        write_issue_numbers(path, {\"task-a\": 101})",
+            "reason": "Only one item is written.",
+            "match": "no"
+          },
+          "assertion": {
+            "case": "def test_subtasks_list_ends_at_a_following_top_level_key",
+            "file": "tests/test_plan_writer.py",
+            "line": 889,
+            "quote": "        assert lines[id_index + 1].strip() == \"issue_number: 101\"\n        assert \"notes: done\" in lines",
+            "reason": "Only one number is checked.",
+            "match": "no"
+          }
+        }
+      ],
+      "id": "O1032-2",
+      "text": "A zero-indent list under subtasks accepts issue numbers for both items.",
+      "only_changes": null,
+      "score": 0.10981465693275105
+    },
+    {
+      "cases": [
+        {
+          "case": "def test_unknown_subtask_id_raises",
+          "file": "tests/test_plan_writer.py",
+          "range": [
+            76,
+            78
+          ],
+          "setup": {
+            "case": "def test_unknown_subtask_id_raises",
+            "file": "tests/test_plan_writer.py",
+            "line": 76,
+            "quote": "    def test_unknown_subtask_id_raises(self, plan_path: Path):",
+            "reason": "The plan fixture contains no subsequent notes list. The scalar notes case at 874 cannot be combined with this one.",
+            "match": "no"
+          },
+          "action": {
+            "case": "def test_unknown_subtask_id_raises",
+            "file": "tests/test_plan_writer.py",
+            "line": 78,
+            "quote": "            write_issue_numbers(plan_path, {\"task-z\": 1})",
+            "reason": "Request task-z outside the subtask IDs.",
+            "match": "yes"
+          },
+          "assertion": {
+            "case": "def test_unknown_subtask_id_raises",
+            "file": "tests/test_plan_writer.py",
+            "line": 77,
+            "quote": "        with pytest.raises(ValueError, match=\"task-z\"):",
+            "reason": "Require a ValueError naming the requested ID.",
+            "match": "yes"
+          },
+          "support": [
+            {
+              "file": "tests/test_plan_writer.py",
+              "line": 19,
+              "quote": "subtasks:\n  - id: task-a\n    description: \"Implement feature XX\"\n    priority: medium    # high, medium, low (default: medium)\n    depends_on: []\n    issue_number: null\n  - id: task-b\n    description: \"Implement feature YY\"\n    depends_on: [task-a]\n---",
+              "reason": "Only task-a and task-b occur before the closing delimiter."
+            },
+            {
+              "file": "tests/test_plan_writer.py",
+              "line": 36,
+              "quote": "def plan_path(tmp_path: Path) -> Path:\n    path = tmp_path / \"decomposition_plan.md\"\n    path.write_text(_PLAN, encoding=\"utf-8\")\n    return path",
+              "reason": "Fixture writes the plan."
+            }
+          ]
+        }
+      ],
+      "id": "O1032-3",
+      "text": "Requesting an ID found only in a subsequent top-level notes list raises ValueError.",
+      "only_changes": null,
+      "score": 0.12064662362442183
+    }
+  ]
+}

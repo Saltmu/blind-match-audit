@@ -1,0 +1,122 @@
+{
+  "commit": "27cd2a071b5b253089b21c4e7a33ed74efea7380",
+  "atoms": [
+    {
+      "cases": [
+        {
+          "case": "def test_in_progress_tracker_inside_the_round_still_reports_in_progress",
+          "file": "tests/test_review_acquisition.py",
+          "range": [
+            450,
+            453
+          ],
+          "setup": {
+            "case": "def test_in_progress_tracker_inside_the_round_still_reports_in_progress",
+            "file": "tests/test_review_acquisition.py",
+            "line": 451,
+            "quote": "    tracker = _comment(1, \"Codex is working…\", \"codex\", \"2026-10-04T03:12:00Z\")",
+            "reason": "In-round progress comment.",
+            "match": "yes"
+          },
+          "action": {
+            "case": "def test_in_progress_tracker_inside_the_round_still_reports_in_progress",
+            "file": "tests/test_review_acquisition.py",
+            "line": 452,
+            "quote": "    result = _bounded({\"issue_comments\": [tracker]})",
+            "reason": "Collect current round.",
+            "match": "yes"
+          },
+          "assertion": {
+            "case": "def test_in_progress_tracker_inside_the_round_still_reports_in_progress",
+            "file": "tests/test_review_acquisition.py",
+            "line": 453,
+            "quote": "    assert result[\"acquisition_status\"] == \"in_progress\"",
+            "reason": "Check in_progress.",
+            "match": "yes"
+          },
+          "support": [
+            {
+              "file": "tests/test_review_acquisition.py",
+              "line": 298,
+              "quote": "ROUND_START = \"2026-10-04T03:10:00Z\"\nROUND_END = \"2026-10-04T03:20:00Z\"",
+              "reason": "Round includes 03:12."
+            },
+            {
+              "file": "tests/test_review_acquisition.py",
+              "line": 302,
+              "quote": "def _bounded(state, **kwargs):\n    return acquisition.collect_review_state(\n        state,\n        \"codex\",\n        round_started_at=ROUND_START,\n        round_ended_at=ROUND_END,\n        **kwargs,\n    )",
+              "reason": "Collector receives these bounds."
+            }
+          ]
+        }
+      ],
+      "id": "O1272-1",
+      "text": "A Codex is working… comment inside the round indicates in_progress.",
+      "only_changes": null,
+      "score": 0.9716412286088729
+    },
+    {
+      "cases": [
+        {
+          "case": "def test_in_progress_tracker_inside_the_round_still_reports_in_progress",
+          "file": "tests/test_review_acquisition.py",
+          "range": [
+            450,
+            453
+          ],
+          "setup": {
+            "case": "def test_in_progress_tracker_inside_the_round_still_reports_in_progress",
+            "file": "tests/test_review_acquisition.py",
+            "line": 451,
+            "quote": "    tracker = _comment(1, \"Codex is working…\", \"codex\", \"2026-10-04T03:12:00Z\")",
+            "reason": "Prose only. No status table or partial items.",
+            "match": "no"
+          },
+          "action": {
+            "case": "def test_in_progress_tracker_inside_the_round_still_reports_in_progress",
+            "file": "tests/test_review_acquisition.py",
+            "line": 452,
+            "quote": "    result = _bounded({\"issue_comments\": [tracker]})",
+            "reason": "Collect current round.",
+            "match": "yes"
+          },
+          "assertion": {
+            "case": "def test_in_progress_tracker_inside_the_round_still_reports_in_progress",
+            "file": "tests/test_review_acquisition.py",
+            "line": 453,
+            "quote": "    assert result[\"acquisition_status\"] == \"in_progress\"",
+            "reason": "Check in_progress.",
+            "match": "yes"
+          },
+          "support": [
+            {
+              "file": "tests/test_review_acquisition.py",
+              "line": 298,
+              "quote": "ROUND_START = \"2026-10-04T03:10:00Z\"\nROUND_END = \"2026-10-04T03:20:00Z\"",
+              "reason": "Round includes 03:12."
+            },
+            {
+              "file": "tests/test_review_acquisition.py",
+              "line": 302,
+              "quote": "def _bounded(state, **kwargs):\n    return acquisition.collect_review_state(\n        state,\n        \"codex\",\n        round_started_at=ROUND_START,\n        round_ended_at=ROUND_END,\n        **kwargs,\n    )",
+              "reason": "Collector receives these bounds."
+            }
+          ]
+        }
+      ],
+      "id": "O1272-2",
+      "text": "A Running Code Review tracker keeps acquisition in progress despite partial review and inline items.",
+      "only_changes": null,
+      "score": 0.2161657354205898
+    },
+    {
+      "cases": [],
+      "searched": true,
+      "reason": "test_review_acquisition.py uses prose only (450–453). test_review_progress_tracker.py absent. No table parser test for mixed case.",
+      "id": "O1272-3",
+      "text": "A Code Review status spelled rUnNiNg is recognized as in progress.",
+      "only_changes": null,
+      "score": 0.03182142479592865
+    }
+  ]
+}

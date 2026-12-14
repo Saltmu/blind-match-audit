@@ -1,0 +1,125 @@
+{
+  "commit": "1afb85f319de89ab9656cae627af4808d0f8701e",
+  "atoms": [
+    {
+      "cases": [
+        {
+          "case": "エラー応答は message / error / detail を抽出し、HTML 本文は省く / err1",
+          "file": "tests/generation.test.ts",
+          "range": [
+            136,
+            160
+          ],
+          "setup": {
+            "case": "エラー応答は message / error / detail を抽出し、HTML 本文は省く / err1",
+            "file": "tests/generation.test.ts",
+            "line": 137,
+            "quote": "    vi.stubGlobal('fetch', async () => new Response('{\"statusCode\":401,\"message\":\"Invalid token\"}', { status: 401 }));",
+            "reason": "Mock the 401 message.",
+            "match": "yes"
+          },
+          "action": {
+            "case": "エラー応答は message / error / detail を抽出し、HTML 本文は省く / err1",
+            "file": "tests/generation.test.ts",
+            "line": 138,
+            "quote": "    const err1 = await requestImages('x', {} as never).catch((e: unknown) => e);",
+            "reason": "Call requestImages and catch its error.",
+            "match": "yes"
+          },
+          "assertion": {
+            "case": "エラー応答は message / error / detail を抽出し、HTML 本文は省く / err1",
+            "file": "tests/generation.test.ts",
+            "line": 139,
+            "quote": "    expect(err1).toBeInstanceOf(NovelAIError);\n    expect(err1).toMatchObject({ status: 401, message: 'Invalid token' });",
+            "reason": "Check type, status and message.",
+            "match": "yes"
+          }
+        }
+      ],
+      "id": "N177-1",
+      "text": "A 401 response with message Invalid token yields a NovelAIError with that message.",
+      "only_changes": null,
+      "score": 0.9675559694890745
+    },
+    {
+      "cases": [
+        {
+          "case": "エラー応答は message / error / detail を抽出し、HTML 本文は省く / err1",
+          "file": "tests/generation.test.ts",
+          "range": [
+            136,
+            160
+          ],
+          "setup": {
+            "case": "エラー応答は message / error / detail を抽出し、HTML 本文は省く / err1",
+            "file": "tests/generation.test.ts",
+            "line": 137,
+            "quote": "    vi.stubGlobal('fetch', async () => new Response('{\"statusCode\":401,\"message\":\"Invalid token\"}', { status: 401 }));",
+            "reason": "Only a short 401 message.",
+            "match": "no"
+          },
+          "action": {
+            "case": "エラー応答は message / error / detail を抽出し、HTML 本文は省く / err1",
+            "file": "tests/generation.test.ts",
+            "line": 138,
+            "quote": "    const err1 = await requestImages('x', {} as never).catch((e: unknown) => e);",
+            "reason": "Capture request failure.",
+            "match": "yes"
+          },
+          "assertion": {
+            "case": "エラー応答は message / error / detail を抽出し、HTML 本文は省く / err1",
+            "file": "tests/generation.test.ts",
+            "line": 139,
+            "quote": "    expect(err1).toBeInstanceOf(NovelAIError);\n    expect(err1).toMatchObject({ status: 401, message: 'Invalid token' });",
+            "reason": "No truncation check.",
+            "match": "no"
+          }
+        }
+      ],
+      "id": "N177-2",
+      "text": "For HTTP 400, requestImages shortens a long base64 string in JSON message to a 64-character preview followed by an ellipsis.",
+      "only_changes": null,
+      "score": 0.013753649215786765
+    },
+    {
+      "cases": [
+        {
+          "case": "エラー応答は message / error / detail を抽出し、HTML 本文は省く / err3",
+          "file": "tests/generation.test.ts",
+          "range": [
+            136,
+            160
+          ],
+          "setup": {
+            "case": "エラー応答は message / error / detail を抽出し、HTML 本文は省く / err3",
+            "file": "tests/generation.test.ts",
+            "line": 146,
+            "quote": "    vi.stubGlobal('fetch', async () => new Response('{\"detail\":\"Bad parameter\"}', { status: 400 }));",
+            "reason": "Scalar detail without a data URL.",
+            "match": "no"
+          },
+          "action": {
+            "case": "エラー応答は message / error / detail を抽出し、HTML 本文は省く / err3",
+            "file": "tests/generation.test.ts",
+            "line": 147,
+            "quote": "    const err3 = await requestImages('x', {} as never).catch((e: unknown) => e);",
+            "reason": "Capture request failure.",
+            "match": "yes"
+          },
+          "assertion": {
+            "case": "エラー応答は message / error / detail を抽出し、HTML 本文は省く / err3",
+            "file": "tests/generation.test.ts",
+            "line": 148,
+            "quote": "    expect(err3).toMatchObject({ status: 400, message: 'Bad parameter' });",
+            "reason": "Checks a short message only.",
+            "match": "no"
+          }
+        }
+      ],
+      "id": "N177-3",
+      "text": "For HTTP 400, requestImages shortens a long data URL in JSON detail[0].msg to a 64-character preview followed by an ellipsis.",
+      "only_changes": null,
+      "score": 0.016039849512157575
+    }
+  ]
+}
