@@ -1,6 +1,6 @@
 # Specification mutations in Orchestune
 
-[日本語](orchestune-spec-mutation.md) · [Mutation issue #3](https://github.com/Saltmu/blind-match-audit/issues/3) · [Audit procedure](../README.md#optional-specification-mutations) · [Calibration results](calibration/README.en.md)
+[日本語](orchestune-spec-mutation.md) · [Mutation issue #3](https://github.com/Saltmu/blind-match-audit/issues/3) · [Audit procedure](../doc/specification-mutations.md) · [Calibration results](calibration/README.en.md)
 
 **All 112 original tests passed. Three of six mutations failed a relevant assertion, two passed every selected test, and one stopped with an exception before the assertion.** One additional check for each surviving mutation distinguished it from the original.
 
