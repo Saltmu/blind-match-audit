@@ -1,5 +1,7 @@
 # nai-tagdeck のテストは単独の状態変更を見分けられるか
 
+[English](README.en.md)
+
 [校正 #2](https://github.com/Saltmu/blind-match-audit/issues/2) と[仕様変異 #3](https://github.com/Saltmu/blind-match-audit/issues/3) を同じ3件で調べた。**画像ビューアではピン留めとダウンロード済みの両方を一度に変更するテストが通っても、一方だけを変更したときのズームリセットを検出できなかった。** Gemini Decision 1 はこの2条件を中帯に置いた。低帯だけを確認すると、どちらも調査対象から漏れる。
 
 ## #2　修正前後の18行

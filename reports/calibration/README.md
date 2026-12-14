@@ -1,5 +1,7 @@
 # Orchestuneとnai-tagdeckの校正指標の比較
 
+[English](README.en.md)
+
 [Blind-Match Audit #2](https://github.com/Saltmu/blind-match-audit/issues/2) の問いは、修正前後を正解の代わりにしたとき、テストが実際に検証する条件をどれだけ取り違えるか、そして高得点の中に未検証の条件があるか、の二つである。
 
 ## 2リポジトリの比較
