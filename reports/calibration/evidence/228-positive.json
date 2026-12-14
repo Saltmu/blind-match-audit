@@ -1,0 +1,161 @@
+{
+  "commit": "84b87f31a98969fbdd74fe6d40bf30726c7d1467",
+  "atoms": [
+    {
+      "cases": [
+        {
+          "case": "uses the current arguments for Ctrl/Meta+Enter and ignores IME / composing",
+          "file": "tests/appHooks.test.tsx",
+          "range": [
+            64,
+            77
+          ],
+          "setup": {
+            "case": "uses the current arguments for Ctrl/Meta+Enter and ignores IME / composing",
+            "file": "tests/appHooks.test.tsx",
+            "line": 65,
+            "quote": "  await render();\n  args = { ...args, basePrompt: '2girls' };\n  await render();",
+            "reason": "Mount hook and update inputs.",
+            "match": "yes"
+          },
+          "action": {
+            "case": "uses the current arguments for Ctrl/Meta+Enter and ignores IME / composing",
+            "file": "tests/appHooks.test.tsx",
+            "line": 68,
+            "quote": "  window.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter', ctrlKey: true, isComposing: true }));",
+            "reason": "Ctrl+Enter during composition.",
+            "match": "yes"
+          },
+          "assertion": {
+            "case": "uses the current arguments for Ctrl/Meta+Enter and ignores IME / composing",
+            "file": "tests/appHooks.test.tsx",
+            "line": 69,
+            "quote": "  expect(args.generator.generate).not.toHaveBeenCalled();",
+            "reason": "Check zero calls before other keys.",
+            "match": "yes"
+          },
+          "support": [
+            {
+              "file": "tests/appHooks.test.tsx",
+              "line": 32,
+              "quote": "    generator: { generating: false, error: null, generate: vi.fn().mockResolvedValue(undefined), cancel: vi.fn(), dismissError: vi.fn() },",
+              "reason": "Mock generator."
+            }
+          ]
+        }
+      ],
+      "id": "N228-1",
+      "text": "Ctrl+Enter during IME composition does not invoke the generator.",
+      "only_changes": null,
+      "score": 0.9562820731125818
+    },
+    {
+      "cases": [
+        {
+          "case": "does not run a real generation from Ctrl/Meta+Enter during the tutorial, but does after it ends / Ctrl",
+          "file": "tests/tutorialFirstRun.test.tsx",
+          "range": [
+            89,
+            120
+          ],
+          "setup": {
+            "case": "does not run a real generation from Ctrl/Meta+Enter during the tutorial, but does after it ends / Ctrl",
+            "file": "tests/tutorialFirstRun.test.tsx",
+            "line": 92,
+            "quote": "  sessionStorage.setItem('nai-tagdeck.token', 'test-token');\n  vi.mocked(getKV).mockImplementation(async (key) => ({\n    workspace: {\n      base: { quality: [{ id: 't1', tag: 'masterpiece', enabled: true, weight: 1 }] },\n      negative: [],\n      characters: [],\n    },\n    generation: { seed: 11, steps: 19 },\n  })[key as 'workspace' | 'generation'] as never);\n  window.history.pushState({}, '', '/?tutorial=1');\n  await renderApp();\n  expect(container.querySelector('.tutorial-overlay-root')).toBeTruthy();",
+            "reason": "Saved test token, enabled base tag and visible tutorial.",
+            "match": "yes"
+          },
+          "action": {
+            "case": "does not run a real generation from Ctrl/Meta+Enter during the tutorial, but does after it ends / Ctrl",
+            "file": "tests/tutorialFirstRun.test.tsx",
+            "line": 105,
+            "quote": "    window.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter', ctrlKey: true }));",
+            "reason": "Ctrl+Enter in overlay.",
+            "match": "yes"
+          },
+          "assertion": {
+            "case": "does not run a real generation from Ctrl/Meta+Enter during the tutorial, but does after it ends / Ctrl",
+            "file": "tests/tutorialFirstRun.test.tsx",
+            "line": 108,
+            "quote": "  await flush();\n  expect(requestImages).not.toHaveBeenCalled();",
+            "reason": "Zero calls over both events excludes a call from either. The mock is not reset between them.",
+            "match": "yes"
+          },
+          "support": [
+            {
+              "file": "tests/tutorialFirstRun.test.tsx",
+              "line": 104,
+              "quote": "  await act(async () => {\n    window.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter', ctrlKey: true }));\n    window.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter', metaKey: true }));\n  });",
+              "reason": "Two sequential events in one act."
+            },
+            {
+              "file": "tests/tutorialFirstRun.test.tsx",
+              "line": 115,
+              "quote": "  expect(container.querySelector('.tutorial-overlay-root')).toBeNull();\n  await act(async () => {\n    window.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter', ctrlKey: true }));\n  });\n  await vi.waitFor(() => expect(requestImages).toHaveBeenCalled());",
+              "reason": "Positive control after dismissal."
+            }
+          ]
+        }
+      ],
+      "id": "N228-2",
+      "text": "With a saved token and enabled base tag, Ctrl+Enter during the tutorial overlay does not call requestImages.",
+      "only_changes": null,
+      "score": 0.9791903755535857
+    },
+    {
+      "cases": [
+        {
+          "case": "does not run a real generation from Ctrl/Meta+Enter during the tutorial, but does after it ends / Meta",
+          "file": "tests/tutorialFirstRun.test.tsx",
+          "range": [
+            89,
+            120
+          ],
+          "setup": {
+            "case": "does not run a real generation from Ctrl/Meta+Enter during the tutorial, but does after it ends / Meta",
+            "file": "tests/tutorialFirstRun.test.tsx",
+            "line": 92,
+            "quote": "  sessionStorage.setItem('nai-tagdeck.token', 'test-token');\n  vi.mocked(getKV).mockImplementation(async (key) => ({\n    workspace: {\n      base: { quality: [{ id: 't1', tag: 'masterpiece', enabled: true, weight: 1 }] },\n      negative: [],\n      characters: [],\n    },\n    generation: { seed: 11, steps: 19 },\n  })[key as 'workspace' | 'generation'] as never);\n  window.history.pushState({}, '', '/?tutorial=1');\n  await renderApp();\n  expect(container.querySelector('.tutorial-overlay-root')).toBeTruthy();",
+            "reason": "Saved test token, enabled base tag and visible tutorial.",
+            "match": "yes"
+          },
+          "action": {
+            "case": "does not run a real generation from Ctrl/Meta+Enter during the tutorial, but does after it ends / Meta",
+            "file": "tests/tutorialFirstRun.test.tsx",
+            "line": 106,
+            "quote": "    window.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter', metaKey: true }));",
+            "reason": "Meta+Enter in overlay.",
+            "match": "yes"
+          },
+          "assertion": {
+            "case": "does not run a real generation from Ctrl/Meta+Enter during the tutorial, but does after it ends / Meta",
+            "file": "tests/tutorialFirstRun.test.tsx",
+            "line": 108,
+            "quote": "  await flush();\n  expect(requestImages).not.toHaveBeenCalled();",
+            "reason": "Zero calls over both events excludes a call from either. The mock is not reset between them.",
+            "match": "yes"
+          },
+          "support": [
+            {
+              "file": "tests/tutorialFirstRun.test.tsx",
+              "line": 104,
+              "quote": "  await act(async () => {\n    window.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter', ctrlKey: true }));\n    window.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter', metaKey: true }));\n  });",
+              "reason": "Two sequential events in one act."
+            },
+            {
+              "file": "tests/tutorialFirstRun.test.tsx",
+              "line": 115,
+              "quote": "  expect(container.querySelector('.tutorial-overlay-root')).toBeNull();\n  await act(async () => {\n    window.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter', ctrlKey: true }));\n  });\n  await vi.waitFor(() => expect(requestImages).toHaveBeenCalled());",
+              "reason": "Positive control after dismissal."
+            }
+          ]
+        }
+      ],
+      "id": "N228-3",
+      "text": "With a saved token and enabled base tag, Meta+Enter during the tutorial overlay does not call requestImages.",
+      "only_changes": null,
+      "score": 0.953319731631253
+    }
+  ]
+}

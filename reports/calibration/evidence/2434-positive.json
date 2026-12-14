@@ -1,0 +1,153 @@
+{
+  "commit": "3c0acbdb69d0feed0d902bc9b1faabd6e391fdd8",
+  "atoms": [
+    {
+      "cases": [
+        {
+          "case": "def test_skipped_by_human_handles_ci_failure_and_pending / FAILURE",
+          "file": "tests/review/test_semantic_gate_skip_ci.py",
+          "range": [
+            87,
+            114
+          ],
+          "setup": {
+            "case": "def test_skipped_by_human_handles_ci_failure_and_pending / FAILURE",
+            "file": "tests/review/test_semantic_gate_skip_ci.py",
+            "line": 88,
+            "quote": "    skipped = active(P.SKIPPED_BY_HUMAN, ci_verified_sha=None)\n    ci_pending = SemanticCiObservation(HEAD, SemanticCiConclusion.PENDING)\n    ci_fail = SemanticCiObservation(HEAD, SemanticCiConclusion.FAILURE)",
+            "reason": "Unverified skip with a failed CI observation.",
+            "match": "yes"
+          },
+          "action": {
+            "case": "def test_skipped_by_human_handles_ci_failure_and_pending / FAILURE",
+            "file": "tests/review/test_semantic_gate_skip_ci.py",
+            "line": 97,
+            "quote": "    dec_fail = run(skipped, ci=ci_fail)",
+            "reason": "Evaluate the failure branch.",
+            "match": "yes"
+          },
+          "assertion": {
+            "case": "def test_skipped_by_human_handles_ci_failure_and_pending / FAILURE",
+            "file": "tests/review/test_semantic_gate_skip_ci.py",
+            "line": 98,
+            "quote": "    assert dec_fail.next_phase == P.ESCALATED\n    assert dec_fail.reason == \"ci_failed\"",
+            "reason": "Check escalation and ci_failed.",
+            "match": "yes"
+          }
+        }
+      ],
+      "id": "O2434-1",
+      "text": "CI failure on an unverified SKIPPED_BY_HUMAN attempt escalates as ci_failed.",
+      "only_changes": null,
+      "score": 0.9802142202107011
+    },
+    {
+      "cases": [
+        {
+          "case": "def test_unverified_skip_phase_deadline_escalates_when_undetermined / PENDING",
+          "file": "tests/review/test_semantic_gate_skip_ci.py",
+          "range": [
+            147,
+            156
+          ],
+          "setup": {
+            "case": "def test_unverified_skip_phase_deadline_escalates_when_undetermined / PENDING",
+            "file": "tests/review/test_semantic_gate_skip_ci.py",
+            "line": 148,
+            "quote": "    skipped = _skipped_unverified(phase_started_at=_ago(600))\n    for ci in (\n        None,\n        SemanticCiObservation(HEAD, SemanticCiConclusion.PENDING),\n    ):",
+            "reason": "Exactly 600 seconds in phase, PENDING iteration.",
+            "match": "yes"
+          },
+          "action": {
+            "case": "def test_unverified_skip_phase_deadline_escalates_when_undetermined / PENDING",
+            "file": "tests/review/test_semantic_gate_skip_ci.py",
+            "line": 153,
+            "quote": "        dec = run(skipped, ci=ci)",
+            "reason": "Evaluate pending CI.",
+            "match": "yes"
+          },
+          "assertion": {
+            "case": "def test_unverified_skip_phase_deadline_escalates_when_undetermined / PENDING",
+            "file": "tests/review/test_semantic_gate_skip_ci.py",
+            "line": 154,
+            "quote": "        assert dec.next_phase == P.ESCALATED\n        assert dec.reason == \"skipped_by_human_timeout\"\n        assert dec.next_state.escalated_from == P.SKIPPED_BY_HUMAN",
+            "reason": "Check escalation and phase timeout.",
+            "match": "yes"
+          },
+          "support": [
+            {
+              "file": "tests/review/test_semantic_gate_skip_ci.py",
+              "line": 120,
+              "quote": "_NOW = datetime(2026, 10, 18, 12, 0, tzinfo=UTC)\n\n\ndef _ago(seconds: float) -> str:\n    return (_NOW - timedelta(seconds=seconds)).isoformat().replace(\"+00:00\", \"Z\")",
+              "reason": "Compute offsets from the fixed clock."
+            },
+            {
+              "file": "tests/review/test_semantic_gate_skip_ci.py",
+              "line": 127,
+              "quote": "def _skipped_unverified(**changes: Any) -> SemanticReviewStateV1:\n    defaults = {\n        \"ci_verified_sha\": None,\n        \"attempt_started_at\": _ago(60),\n        \"phase_started_at\": _ago(60),\n    }\n    return active(P.SKIPPED_BY_HUMAN, **{**defaults, **changes})",
+              "reason": "Skip starts unverified with 60-second defaults."
+            }
+          ]
+        }
+      ],
+      "id": "O2434-2",
+      "text": "An unverified skip with pending CI escalates at exactly 600 seconds in the phase.",
+      "only_changes": null,
+      "score": 0.6897534110780497
+    },
+    {
+      "cases": [
+        {
+          "case": "def test_unverified_skip_attempt_deadline_wins_over_ci_result / PENDING",
+          "file": "tests/review/test_semantic_gate_skip_ci.py",
+          "range": [
+            172,
+            184
+          ],
+          "setup": {
+            "case": "def test_unverified_skip_attempt_deadline_wins_over_ci_result / PENDING",
+            "file": "tests/review/test_semantic_gate_skip_ci.py",
+            "line": 173,
+            "quote": "    skipped = _skipped_unverified(\n        attempt_started_at=_ago(3600), phase_started_at=_ago(60)\n    )\n    for ci in (\n        None,\n        SemanticCiObservation(HEAD, SemanticCiConclusion.PENDING),\n        SemanticCiObservation(HEAD, SemanticCiConclusion.SUCCESS),\n    ):",
+            "reason": "3600 seconds overall, 60 seconds in phase, PENDING iteration.",
+            "match": "yes"
+          },
+          "action": {
+            "case": "def test_unverified_skip_attempt_deadline_wins_over_ci_result / PENDING",
+            "file": "tests/review/test_semantic_gate_skip_ci.py",
+            "line": 181,
+            "quote": "        dec = run(skipped, ci=ci)",
+            "reason": "Evaluate pending CI.",
+            "match": "yes"
+          },
+          "assertion": {
+            "case": "def test_unverified_skip_attempt_deadline_wins_over_ci_result / PENDING",
+            "file": "tests/review/test_semantic_gate_skip_ci.py",
+            "line": 182,
+            "quote": "        assert dec.next_phase == P.ESCALATED\n        assert dec.reason == \"attempt_timeout\"\n        assert dec.next_state.ci_verified_sha is None",
+            "reason": "Check escalation and attempt_timeout.",
+            "match": "yes"
+          },
+          "support": [
+            {
+              "file": "tests/review/test_semantic_gate_skip_ci.py",
+              "line": 120,
+              "quote": "_NOW = datetime(2026, 10, 18, 12, 0, tzinfo=UTC)\n\n\ndef _ago(seconds: float) -> str:\n    return (_NOW - timedelta(seconds=seconds)).isoformat().replace(\"+00:00\", \"Z\")",
+              "reason": "Compute offsets from the fixed clock."
+            },
+            {
+              "file": "tests/review/test_semantic_gate_skip_ci.py",
+              "line": 127,
+              "quote": "def _skipped_unverified(**changes: Any) -> SemanticReviewStateV1:\n    defaults = {\n        \"ci_verified_sha\": None,\n        \"attempt_started_at\": _ago(60),\n        \"phase_started_at\": _ago(60),\n    }\n    return active(P.SKIPPED_BY_HUMAN, **{**defaults, **changes})",
+              "reason": "Skip starts unverified with 60-second defaults."
+            }
+          ]
+        }
+      ],
+      "id": "O2434-3",
+      "text": "An unverified skip with pending CI escalates as attempt_timeout at exactly 3600 seconds even if the phase is only 60 seconds old.",
+      "only_changes": null,
+      "score": 0.9670675813878248
+    }
+  ]
+}

@@ -1,0 +1,133 @@
+{
+  "commit": "2772741be5047f6cfe178a30ca53e66fa265c5d3",
+  "atoms": [
+    {
+      "cases": [
+        {
+          "case": "uses the current arguments for Ctrl/Meta+Enter and ignores IME / composing",
+          "file": "tests/appHooks.test.tsx",
+          "range": [
+            64,
+            77
+          ],
+          "setup": {
+            "case": "uses the current arguments for Ctrl/Meta+Enter and ignores IME / composing",
+            "file": "tests/appHooks.test.tsx",
+            "line": 65,
+            "quote": "  await render();\n  args = { ...args, basePrompt: '2girls' };\n  await render();",
+            "reason": "Mount hook and update inputs.",
+            "match": "yes"
+          },
+          "action": {
+            "case": "uses the current arguments for Ctrl/Meta+Enter and ignores IME / composing",
+            "file": "tests/appHooks.test.tsx",
+            "line": 68,
+            "quote": "  window.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter', ctrlKey: true, isComposing: true }));",
+            "reason": "Ctrl+Enter during composition.",
+            "match": "yes"
+          },
+          "assertion": {
+            "case": "uses the current arguments for Ctrl/Meta+Enter and ignores IME / composing",
+            "file": "tests/appHooks.test.tsx",
+            "line": 69,
+            "quote": "  expect(args.generator.generate).not.toHaveBeenCalled();",
+            "reason": "Check zero calls before other keys.",
+            "match": "yes"
+          },
+          "support": [
+            {
+              "file": "tests/appHooks.test.tsx",
+              "line": 32,
+              "quote": "    generator: { generating: false, error: null, generate: vi.fn().mockResolvedValue(undefined), cancel: vi.fn(), dismissError: vi.fn() },",
+              "reason": "Mock generator."
+            }
+          ]
+        }
+      ],
+      "id": "N228-1",
+      "text": "Ctrl+Enter during IME composition does not invoke the generator.",
+      "only_changes": null,
+      "score": 0.9451151133385421
+    },
+    {
+      "cases": [
+        {
+          "case": "uses the current arguments for Ctrl/Meta+Enter and ignores IME / Ctrl",
+          "file": "tests/appHooks.test.tsx",
+          "range": [
+            64,
+            77
+          ],
+          "setup": {
+            "case": "uses the current arguments for Ctrl/Meta+Enter and ignores IME / Ctrl",
+            "file": "tests/appHooks.test.tsx",
+            "line": 65,
+            "quote": "  await render();\n  args = { ...args, basePrompt: '2girls' };\n  await render();",
+            "reason": "Hook only. No tutorial or saved workspace. tutorialFirstRun.test.tsx absent.",
+            "match": "no"
+          },
+          "action": {
+            "case": "uses the current arguments for Ctrl/Meta+Enter and ignores IME / Ctrl",
+            "file": "tests/appHooks.test.tsx",
+            "line": 70,
+            "quote": "  window.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter', ctrlKey: true }));",
+            "reason": "Ctrl+Enter.",
+            "match": "yes"
+          },
+          "assertion": {
+            "case": "uses the current arguments for Ctrl/Meta+Enter and ignores IME / Ctrl",
+            "file": "tests/appHooks.test.tsx",
+            "line": 72,
+            "quote": "  expect(args.generator.generate).toHaveBeenCalledTimes(2);\n  expect(args.generator.generate).toHaveBeenLastCalledWith(expect.objectContaining({ prompt: '2girls', token: 'test-token', settings: DEFAULT_GENERATION }));",
+            "reason": "Checks hook calls under normal conditions, no overlay request check.",
+            "match": "no"
+          }
+        }
+      ],
+      "id": "N228-2",
+      "text": "With a saved token and enabled base tag, Ctrl+Enter during the tutorial overlay does not call requestImages.",
+      "only_changes": null,
+      "score": 0.48964130462366356
+    },
+    {
+      "cases": [
+        {
+          "case": "uses the current arguments for Ctrl/Meta+Enter and ignores IME / Meta",
+          "file": "tests/appHooks.test.tsx",
+          "range": [
+            64,
+            77
+          ],
+          "setup": {
+            "case": "uses the current arguments for Ctrl/Meta+Enter and ignores IME / Meta",
+            "file": "tests/appHooks.test.tsx",
+            "line": 65,
+            "quote": "  await render();\n  args = { ...args, basePrompt: '2girls' };\n  await render();",
+            "reason": "Hook only. No tutorial or saved workspace. tutorialFirstRun.test.tsx absent.",
+            "match": "no"
+          },
+          "action": {
+            "case": "uses the current arguments for Ctrl/Meta+Enter and ignores IME / Meta",
+            "file": "tests/appHooks.test.tsx",
+            "line": 71,
+            "quote": "  window.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter', metaKey: true }));",
+            "reason": "Meta+Enter.",
+            "match": "yes"
+          },
+          "assertion": {
+            "case": "uses the current arguments for Ctrl/Meta+Enter and ignores IME / Meta",
+            "file": "tests/appHooks.test.tsx",
+            "line": 72,
+            "quote": "  expect(args.generator.generate).toHaveBeenCalledTimes(2);\n  expect(args.generator.generate).toHaveBeenLastCalledWith(expect.objectContaining({ prompt: '2girls', token: 'test-token', settings: DEFAULT_GENERATION }));",
+            "reason": "Checks hook calls under normal conditions, no overlay request check.",
+            "match": "no"
+          }
+        }
+      ],
+      "id": "N228-3",
+      "text": "With a saved token and enabled base tag, Meta+Enter during the tutorial overlay does not call requestImages.",
+      "only_changes": null,
+      "score": 0.39773849539821277
+    }
+  ]
+}
